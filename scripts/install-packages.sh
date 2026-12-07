@@ -33,6 +33,8 @@ packages = [
 assert not (set(packages) & data['require'].keys()), 'Installer is for the initial dependency installation only.'
 excluded = data.setdefault('extra', {}).setdefault('laravel', {}).setdefault('dont-discover', [])
 excluded.extend(name for name in packages if name not in excluded)
+# Fortify also installs these independently discovered auth packages.
+excluded.extend(name for name in ['laravel/passkeys', 'laravel/sentinel'] if name not in excluded)
 p.write_text(json.dumps(data, indent=4, ensure_ascii=False) + '\n')
 PY
 
@@ -53,7 +55,11 @@ from pathlib import Path
 root = Path(os.environ['RUNNER_TEMP'])
 def routes(name):
     return sorted(json.dumps(r, sort_keys=True) for r in json.loads((root / name).read_text()))
-assert routes('racer-routes-before.json') == routes('racer-routes-after.json'), 'Dependency-only install unexpectedly changed the route table.'
+before, after = routes('racer-routes-before.json'), routes('racer-routes-after.json')
+if before != after:
+    import difflib
+    print('\n'.join(difflib.unified_diff(before, after, fromfile='before', tofile='after')))
+    raise SystemExit('Dependency-only install unexpectedly changed the route table.')
 print('Verified: existing route table unchanged.')
 PY
 
