@@ -1,12 +1,17 @@
 {
   "name": "Racer — Laravel development",
-  "image": "mcr.microsoft.com/devcontainers/php:8.4-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/node:2": {
       "version": "24"
     }
   },
   "remoteUser": "vscode",
+  "containerEnv": {
+    "XDEBUG_MODE": "off"
+  },
   "forwardPorts": [
     8000
   ],
@@ -17,6 +22,7 @@
     }
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand",
   "customizations": {
     "vscode": {
       "extensions": [
