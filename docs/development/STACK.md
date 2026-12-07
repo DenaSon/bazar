@@ -25,3 +25,5 @@ Run Codex from the trusted repository root with PHP 8.4+, Composer dependencies 
 ## Continuous integration
 
 Racer CI runs on pushes and pull requests targeting master, with read-only repository permissions. It installs the committed lockfiles, builds assets, checks code style and static analysis, tests both databases and audits dependencies. Deployment and production infrastructure are out of scope. Branch protection and required status checks are repository settings, not enabled by this workflow alone.
+
+See [ENVIRONMENT.md](ENVIRONMENT.md) for the development MySQL service and localization defaults; [WORKFLOW.md](WORKFLOW.md) for TDD, reviews and branch protection; and [BASELINE.md](BASELINE.md) for verification status and remaining gates.

@@ -47,18 +47,14 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Validate development setup
+        run: |
+          bash -n scripts/setup-dev.sh .devcontainer/setup.sh
+          RACER_MYSQL_PASSWORD=ci_config_validation docker compose -f compose.dev.yaml config --quiet
       - name: Install locked dependencies
         run: |
           composer validate --strict
-          composer install --no-interaction --prefer-dist --no-progress
-          npm ci --no-audit --no-fund
-      - name: Prepare isolated environment
-        run: |
-          cp .env.example .env
-          git check-ignore -q .env
-          php artisan key:generate --no-interaction
-      - name: Build assets
-        run: npm run build
+          bash scripts/setup-dev.sh
       - name: Code style
         run: vendor/bin/pint --test
       - name: Static analysis
