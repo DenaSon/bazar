@@ -9,8 +9,8 @@ return [
     'passwords' => 'users',
     'username' => 'email',
     'email' => 'email',
-    'views' => true,
-    'home' => '/home',
+    'views' => false,
+    'home' => '/',
     'prefix' => '',
     'domain' => null,
     'lowercase_usernames' => false,
@@ -75,12 +75,9 @@ return [
         'timeout' => 60000,
     ],
     'features' => [
-        Features::registration(),
-        Features::resetPasswords(),
-        Features::emailVerification(),
-        Features::updateProfileInformation(),
-        Features::updatePasswords(),
-        Features::twoFactorAuthentication(),
-        Features::passkeys(),
+        Features::twoFactorAuthentication([
+            'confirm' => true,
+            'confirmPassword' => true,
+        ]),
     ],
 ];

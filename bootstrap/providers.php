@@ -1,6 +1,8 @@
 <?php
 
 use App\Providers\AppServiceProvider;
+use Laravel\Fortify\FortifyServiceProvider;
+use Laravel\Sanctum\SanctumServiceProvider;
 use Laravel\Scout\ScoutServiceProvider;
 use Spatie\Activitylog\ActivitylogServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
@@ -14,4 +16,6 @@ return [
     MediaLibraryServiceProvider::class,
     SitemapServiceProvider::class,
     ScoutServiceProvider::class,
+    FortifyServiceProvider::class,
+    SanctumServiceProvider::class,
 ];
