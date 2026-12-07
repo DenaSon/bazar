@@ -96,6 +96,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Normalize whitespace-only lines in the upstream welcome template.
+          sed -i 's/^[[:blank:]]\+$//' resources/views/welcome.blade.php
           git add -A
           if git diff --cached --name-only | grep -Fxv '.env.example' | grep -E '(^|/)(\.env($|\.)|vendor/|node_modules/|database\.sqlite$)'; then
             echo "Unexpected generated files staged."
