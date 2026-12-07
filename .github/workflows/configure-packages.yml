@@ -1,0 +1,59 @@
+name: Configure Racer package foundation phase 1
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/configure-packages.yml'
+      - 'scripts/configure-packages.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: racer-configure-packages
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: racer_root_ci_only
+          MYSQL_DATABASE: racer_test
+          MYSQL_USER: racer
+          MYSQL_PASSWORD: racer_ci_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip, gd, exif, pcntl, posix
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Configure and verify foundation packages
+        run: |
+          bash scripts/configure-packages.sh
+      - name: Commit verified configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Configure verified Racer permission, activity, media and search foundation"
+          git push origin HEAD:master
