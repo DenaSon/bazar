@@ -1,0 +1,42 @@
+name: Configure Codex and Laravel Boost
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/configure-boost.yml'
+      - 'scripts/configure-boost.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: racer-configure-boost
+  cancel-in-progress: false
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip
+          tools: composer:v2
+          coverage: none
+      - name: Generate and verify Boost configuration
+        run: bash scripts/configure-boost.sh
+      - name: Commit verified configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Configure Laravel Boost for Codex and Claude"
+            git push origin HEAD:master
+          fi

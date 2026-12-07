@@ -1,5 +1,5 @@
 {
-    "cloud": true,
+    "cloud": false,
     "guidelines": true,
     "skills": [
         "infer-conventions",
@@ -8,5 +8,10 @@
         "testing-best-practices",
         "livewire-development",
         "tailwindcss-development"
-    ]
+    ],
+    "agents": [
+        "claude_code",
+        "codex"
+    ],
+    "mcp": true
 }
