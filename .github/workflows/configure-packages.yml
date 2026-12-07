@@ -1,5 +1,7 @@
 name: Configure Racer package foundation phase 2
 
+# Fresh run after repository visibility change; configuration checks remain unchanged.
+
 on:
   workflow_dispatch:
   push:
