@@ -1,0 +1,59 @@
+name: Install Racer development stack
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/install-stack.yml'
+      - 'scripts/install-stack.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: racer-install-stack
+  cancel-in-progress: false
+
+jobs:
+  install:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: racer_root_ci_only
+          MYSQL_DATABASE: racer_test
+          MYSQL_USER: racer
+          MYSQL_PASSWORD: racer_ci_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install and verify packages
+        run: bash scripts/install-stack.sh
+      - name: Commit verified stack
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Install and verify Racer development stack"
+          git push origin HEAD:master
