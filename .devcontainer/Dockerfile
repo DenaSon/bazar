@@ -13,4 +13,8 @@ RUN set -eux; \
             docker-php-ext-install -j"$(nproc)" "$extension"; \
         fi; \
     done; \
+    if ! php -r "exit(extension_loaded('redis') ? 0 : 1);"; then \
+        pecl install redis; \
+        docker-php-ext-enable redis; \
+    fi; \
     rm -rf /var/lib/apt/lists/*

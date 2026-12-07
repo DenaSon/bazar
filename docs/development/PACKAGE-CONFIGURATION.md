@@ -12,6 +12,6 @@ Fortify and Sanctum are explicitly registered with all package HTTP routes suppr
 
 ## Phase 3 — operations and browser
 
-Redis, queue and Horizon access policy, Reverb/Echo, browser tests and service isolation. No product broadcast channels or production exposure. Verify services independently.
+Redis standalone logical databases, after-commit queue dispatch, worker-only Horizon, opt-in Reverb/Echo with restricted origins and Chromium verification. No product channels or production exposure. See OPERATIONS.md. Production TLS, capacity and access policy remain deferred.
 
 Keep auto-discovery exclusions until an explicit activation decision. Use the existing permanent CI for verification and record the results. The configuration phase does not implement any product feature.
