@@ -1,4 +1,4 @@
-name: Configure Racer package foundation phase 2
+name: Configure Racer package foundation phase 3
 
 # Fresh run after repository visibility change; configuration checks remain unchanged.
 
@@ -8,7 +8,7 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/configure-packages.yml'
-      - 'scripts/configure-identity.sh'
+      - 'scripts/configure-operations.sh'
 
 permissions:
   contents: write
@@ -37,25 +37,38 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=12
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=12
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip, gd, exif, pcntl, posix
+          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip, gd, exif, pcntl, posix, redis
           tools: composer:v2
           coverage: none
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Configure and verify identity prerequisites
+      - name: Configure and verify operations prerequisites
+        env:
+          RACER_SERVICE_SMOKE: '1'
+          REDIS_PORT: '6379'
+          REDIS_PASSWORD: ''
         run: |
-          bash scripts/configure-identity.sh
+          bash scripts/configure-operations.sh
       - name: Commit verified configuration
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Configure verified Racer identity and disabled payment prerequisites"
+          git commit -m "Configure verified Racer Redis Horizon Reverb Echo and browser foundation"
           git push origin HEAD:master
