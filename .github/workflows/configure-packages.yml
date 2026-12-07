@@ -1,4 +1,4 @@
-name: Configure Racer package foundation phase 1
+name: Configure Racer package foundation phase 2
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches: [master]
     paths:
       - '.github/workflows/configure-packages.yml'
-      - 'scripts/configure-packages.sh'
+      - 'scripts/configure-identity.sh'
 
 permissions:
   contents: write
@@ -46,14 +46,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Configure and verify foundation packages
+      - name: Configure and verify identity prerequisites
         run: |
-          bash scripts/configure-packages.sh
+          bash scripts/configure-identity.sh
       - name: Commit verified configuration
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Configure verified Racer permission, activity, media and search foundation"
+          git commit -m "Configure verified Racer identity and disabled payment prerequisites"
           git push origin HEAD:master

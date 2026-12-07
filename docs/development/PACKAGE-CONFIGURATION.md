@@ -8,7 +8,7 @@ Stage Fortify, Sanctum, Horizon and Reverb upstream configs, but leave their pro
 
 ## Phase 2 — identity and payment prerequisites
 
-Fortify, Sanctum and transitive providers, auth/API route exposure, token lifecycle and OTP/2FA contract; configure payment only after provider selection, with no live credentials. No actual user flows, login screens, API endpoints or payment implementation without owner approval.
+Fortify and Sanctum are explicitly registered with all package HTTP routes suppressed. Add official two-factor and personal access token migrations, hide encrypted 2FA credentials, and use confirmation/password-confirmation flags. Passkeys remain excluded. The initial maximum token age is 60 minutes (provisional security default, not an approved client token lifecycle). No token issuance endpoints, OTP delivery, login or account registration. Shetabit provider remains inactive; payment.php has no enabled driver or default, and Local driver smoke tests run only in the isolated test suite. Live provider selection, credentials, units and callback contracts are deferred. Verify route equality and run SQLite/MySQL tests before recording completion.
 
 ## Phase 3 — operations and browser
 
