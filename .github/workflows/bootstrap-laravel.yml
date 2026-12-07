@@ -97,15 +97,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --name-only | grep -vE '^\.env\.example ; then
-            echo "Unexpected generated files staged."
-            exit 1
-          fi
-          git diff --cached --check
-          git diff --cached --stat
-          git commit -m "Initialize Racer with official Laravel 13 application"
-          git push origin HEAD:master
- | grep -E '(^|/)(\.env($|\.)|vendor/|node_modules/|database\.sqlite$)' ; then
+          if git diff --cached --name-only | grep -Fxv '.env.example' | grep -E '(^|/)(\.env($|\.)|vendor/|node_modules/|database\.sqlite$)'; then
             echo "Unexpected generated files staged."
             exit 1
           fi
