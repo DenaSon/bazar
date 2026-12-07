@@ -1,10 +1,10 @@
 # Racer
 
-Private rewrite project. **Technical foundation only — product implementation requires explicit owner approval.**
+Rewrite project. **Technical foundation only — product implementation requires explicit owner approval.**
 
 ## Stack and quality
 
-Laravel 13, PHP 8.4, Livewire 4, Mary UI 2, Tailwind CSS 4, daisyUI 5, Node 24, MySQL 8.4, Pest, Larastan, Pint and Laravel Boost. Dependencies are locked; GitHub Actions verifies both SQLite and MySQL, asset builds, code style, static analysis, dependency audits and MCP.
+Laravel 13, PHP 8.4, Livewire 4, Mary UI 2, Tailwind CSS 4, daisyUI 5, Node 24, MySQL 8.4, Pest, Larastan, Pint and Laravel Boost. Dependencies are locked; GitHub Actions verifies both SQLite and MySQL, asset builds, code style, static analysis, dependency audits, real Redis/Horizon/Reverb/Echo smoke tests, Chromium and MCP.
 
 ## Development
 
@@ -24,6 +24,8 @@ The default local environment is SQLite. For the separate MySQL development serv
 - [Environment and MySQL](docs/development/ENVIRONMENT.md)
 - [Engineering workflow and TDD](docs/development/WORKFLOW.md)
 - [Technical baseline checklist](docs/development/BASELINE.md)
+- [Package configuration and verification](docs/development/PACKAGE-CONFIGURATION.md)
+- [Redis and realtime operations](docs/development/OPERATIONS.md)
 - [Agent instructions](AGENTS.md)
 - [CI runs](https://github.com/DenaSon/racer/actions/workflows/ci.yml)
 

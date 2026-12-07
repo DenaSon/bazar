@@ -1,6 +1,6 @@
 # Approved packages — installation inventory
 
-Dependency installation only. No package configuration, provider activation, published migrations, product features, service credentials or browser binaries are included.
+This is the historical locked installation inventory. For subsequent verified configuration, provider registration, migrations and browser coverage see [PACKAGE-CONFIGURATION.md](PACKAGE-CONFIGURATION.md). No product features or production credentials are included.
 
 | Composer package | Locked version |
 | --- | --- |
@@ -22,9 +22,9 @@ Dependency installation only. No package configuration, provider activation, pub
 | pusher-js | 8.6.0 |
 | @playwright/test | 1.65.2 |
 
-pusher-js is the transport dependency for Laravel Echo/Reverb. Playwright browser installation and execution are deferred. PHP Laravel providers listed in composer.json extra.laravel.dont-discover are deliberately inactive pending configuration.
+pusher-js is the transport dependency for Laravel Echo/Reverb. Playwright Chromium is installed and exercised in CI. Providers are explicitly registered rather than auto-discovered; payment and passkeys remain inactive.
 
-Redis server and PHP Redis connection configuration, queue workers, Reverb process, policies, storage collections, payment credentials, API contracts and search driver configuration remain deferred.
+Redis, queue worker and Reverb foundations have been configured and tested in disposable CI services. Production policies, storage collections, live payment credentials, API contracts, service capacity and product search scope remain deferred.
 
 Existing locked PHP version changes:
 - None.

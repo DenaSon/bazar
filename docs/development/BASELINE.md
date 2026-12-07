@@ -13,7 +13,10 @@ Scope: infrastructure only. No product implementation is authorized.
 | Codex/Claude instructions and MCP server | AGENTS.md, CLAUDE.md, scripts/check-boost.sh |
 | CI and dependency audits | .github/workflows/ci.yml; inspect the run for this exact commit |
 | Branch protection | Administrator must configure and verify independently |
-| User-side Codex connection | Pending user environment setup |
-| Interactive browser smoke test | Pending browser-capable environment |
+| User-side Codex connection | Owner report: repository execution verified on an earlier revision; native MCP attachment and current revision verification pending |
+| Interactive browser smoke test | Phase 3 Chromium passed; see PACKAGE-CONFIGURATION.md |
+| Redis / Horizon worker / Reverb / Echo | Phase 3 real-service smoke passed; full production supervision not verified |
+| Repository visibility | Public at last inspection; owner must restore private before product development |
+| Final cleanup verification | Run Racer CI on the exact cleanup commit; do not infer success from earlier runs |
 
 The checklist defines evidence, not a claim that every external environment or setting has been verified. Deployment, full translation, product design and business architecture implementation are outside this baseline.

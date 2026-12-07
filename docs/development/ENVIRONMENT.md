@@ -26,3 +26,9 @@ The CI MySQL service is separate and disposable. CI uses an explicit database dr
 ## Codex
 
 Follow the Boost instructions in STACK.md. The project includes MCP configuration, but a live Codex client session must be verified independently.
+
+### Restricted network and native MCP verification
+
+Do not broaden internet access unnecessarily. The base Vite build uses system fonts rather than fetching a remote font during compilation; typography is deferred to the approved design system. Composer audits still require access to Packagist (packagist.org; allow additional exact hosts only if logs show a need). Keep dependency audits mandatory; a proxy 403 is an incomplete audit, not a clean result. Use CI for independent evidence.
+
+Start a fresh Codex task on the latest master. Verify git HEAD, dependency installation, build, both test databases where available, and code-quality gates. Use the project's .codex/config.toml only in a trusted environment. A direct tool call by the active Codex agent to laravel-boost/get-absolute-url or another read-only tool is required to prove native MCP attachment. Running scripts/check-boost.sh or codex mcp list alone does not establish that the current agent has the server. If the cloud session cannot attach local MCP servers, record that limitation and use a supported trusted Codex client environment; never expose Boost to the public internet or use production databases. See [OPERATIONS.md](OPERATIONS.md) for the isolated Redis and browser checks.

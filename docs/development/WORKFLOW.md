@@ -27,6 +27,7 @@ Use tests/Unit for pure logic and tests/Feature for HTTP, Livewire, integration 
 - php artisan test (SQLite and MySQL)
 - vendor/bin/pint --test
 - vendor/bin/phpstan analyse --no-progress
+- Chromium installation and isolated service smoke (`bash scripts/check-services.sh` with explicit opt-in and disposable Redis)
 - bash scripts/check-boost.sh
 - composer audit --locked
 - npm audit --audit-level=high

@@ -58,8 +58,9 @@ jobs:
           cache: npm
       - name: Validate development setup
         run: |
-          bash -n scripts/setup-dev.sh .devcontainer/setup.sh
+          for script in scripts/setup-dev.sh .devcontainer/setup.sh scripts/check-services.sh scripts/check-boost.sh; do bash -n "$script"; done
           RACER_MYSQL_PASSWORD=ci_config_validation docker compose -f compose.dev.yaml config --quiet
+          RACER_REDIS_PASSWORD=ci_config_validation docker compose -f compose.redis.yaml config --quiet
       - name: Install locked dependencies
         run: |
           composer validate --strict
@@ -87,17 +88,14 @@ jobs:
           RACER_EXPECT_DB_DRIVER: mysql
         run: php artisan test
       - name: Install Chromium
-        if: hashFiles('scripts/check-services.sh') != ''
         run: npx playwright install --with-deps chromium
       - name: Redis Horizon Reverb and browser smoke
-        if: hashFiles('scripts/check-services.sh') != ''
         env:
           RACER_SERVICE_SMOKE: '1'
           REDIS_PORT: '6379'
           REDIS_PASSWORD: ''
         run: bash scripts/check-services.sh
       - name: Verify Boost MCP
-        if: hashFiles('.codex/config.toml') != ''
         run: bash scripts/check-boost.sh
       - name: Audit PHP dependencies
         run: composer audit --locked --no-interaction
