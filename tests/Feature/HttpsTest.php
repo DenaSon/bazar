@@ -9,7 +9,7 @@ uses(RefreshDatabase::class);
 
 test('production generates https asset and route URLs even over an http upstream', function () {
     app()->instance('env', 'production');
-    app(AppServiceProvider::class)->boot();
+    app()->getProvider(AppServiceProvider::class)->boot();
 
     expect(asset('build/assets/probe.css'))->toStartWith('https://')
         ->and(route('login'))->toStartWith('https://');
@@ -29,7 +29,7 @@ test('local and test environments retain http URL generation', function () {
 test('only a configured ingress proxy can establish the https scheme for signed verification', function () {
     config(['trustedproxy.proxies' => '10.0.0.10']);
     app()->instance('env', 'production');
-    app(AppServiceProvider::class)->boot();
+    app()->getProvider(AppServiceProvider::class)->boot();
 
     $user = User::factory()->unverified()->create();
     $this->actingAs($user);
