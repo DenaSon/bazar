@@ -1,22 +1,19 @@
-# Technical baseline checklist
+# Bazar technical baseline checklist
 
-Scope: infrastructure only. No product implementation is authorized.
+The project imported a Laravel foundation from a different repository. Its existence is not evidence that Bazar CI, production deployment or product functionality has passed.
 
-| Item | Evidence / verification |
+| Item | Evidence / next verification |
 | --- | --- |
-| Official Laravel installation and locked dependencies | composer.lock, package-lock.json |
-| Stack and package integration | StackTest, CI |
-| Project identity and safe development defaults | composer.json, .env.example, config/app.php |
-| Persian defaults and generic validation | FoundationTest, lang/fa/validation.php |
-| MySQL development service | compose.dev.yaml; CI validates Compose configuration, MySQL test service is separate |
-| Testing and TDD conventions | WORKFLOW.md, tests/Pest.php |
-| Codex/Claude instructions and MCP server | AGENTS.md, CLAUDE.md, scripts/check-boost.sh |
-| CI and dependency audits | .github/workflows/ci.yml; inspect the run for this exact commit |
-| Branch protection | Administrator must configure and verify independently |
-| User-side Codex connection | Owner report: repository execution verified on an earlier revision; native MCP attachment and current revision verification pending |
-| Interactive browser smoke test | Phase 3 Chromium passed; see PACKAGE-CONFIGURATION.md |
-| Redis / Horizon worker / Reverb / Echo | Phase 3 real-service smoke passed; full production supervision not verified |
-| Repository visibility | Public at last inspection; owner must restore private before product development |
-| Final cleanup verification | Run Racer CI on the exact cleanup commit; do not infer success from earlier runs |
+| Locked Laravel and frontend dependencies | composer.lock, package-lock.json; verify install in Bazar |
+| Stack and package integration | StackTest and package foundation tests; rerun in Bazar |
+| App identity and defaults | MVP-01: align names, Afghanistan locale/timezone and tests together |
+| MySQL development | compose.dev.yaml; disposable MySQL CI service |
+| TDD and agent instructions | WORKFLOW.md, AGENTS.md, CLAUDE.md, tests/Pest.php |
+| CI and dependency audits | .github/workflows/ci.yml; exact Bazar commit run required |
+| Branch protection | Administrator must configure/verify separately |
+| Native Codex/Boost attachment | scripts/check-boost.sh checks server, not active client's attachment |
+| Browser and optional services | Existing smoke tests; rerun in Bazar, not proof of product readiness |
+| Visibility | Public at inspection; no private client or commercial data in active docs |
+| Product scope | docs/product/MVP.md; all product FRs pending |
 
-The checklist defines evidence, not a claim that every external environment or setting has been verified. Deployment, full translation, product design and business architecture implementation are outside this baseline.
+Technical identity strings and test fixtures are still inherited; see the MVP-01 roadmap. Do not rename only one side of coupled configuration, scripts and tests. No production service, payment or product readiness is claimed.

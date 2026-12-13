@@ -1,0 +1,26 @@
+# Decisions and prerequisites
+
+The proposal is the business source of truth. Do not invent client choices. This log lists decisions requiring confirmation or implementation detail; defaults suggested here are not approved.
+
+| ID | Topic | Current direction / unresolved decision | Needed by |
+| --- | --- | --- | --- |
+| D-01 | Branding | Repository is Bazar; final commercial brand, visual identity and assets to be supplied/approved | MVP-01 |
+| D-02 | Localization | Dari, Pashto, English confirmed in proposal; select locale codes (suggest fa_AF, ps, en), source translations, Kabul display timezone; confirm exact codes and translation ownership | MVP-01/02 |
+| D-03 | Auth | Phone or email/password; select one verification/recovery channel and available provider | MVP-02 |
+| D-04 | Taxonomy and locations | Initial category/attribute catalog and Afghanistan province/city/area data to be approved | MVP-03 |
+| D-05 | Listing policy | Media limits, expiry, edit/review behavior, view-count rules, tariff and promotion duration | MVP-04/08 |
+| D-06 | Currency | AFN and USD are candidates, not fixed contract values; approve currency set, minor-unit precision and rounding | MVP-01/08 |
+| D-07 | Shop and shipping | Required seller data, fulfillment rules, fixed/seller-set delivery charges and allowed order transitions | MVP-06/07 |
+| D-08 | Payment | One gateway; merchant account, documented API, callback verification, supported currencies and sandbox access | MVP-08 |
+| D-09 | Commission and settlement | Approve commission percentage/basis, rounding, eligibility, cancellation and manual settlement policy | MVP-08 |
+| D-10 | Content and hosting | Terms/privacy, content translations, production server/domain, backup retention and operational ownership | MVP-09 |
+| D-11 | Schedule | Proposal overall estimate changed to five weeks but its detailed breakdown remains twelve weeks; provisional five-week roadmap requires confirmation | MVP-00 |
+| D-12 | Repository visibility | Current repository public; do not commit confidential client material or credentials. Owner controls visibility and branch protection | All |
+
+## Gateway blocker
+
+If the selected payment service cannot support the required merchant account or currencies, document the blocker and obtain written agreement on a replacement or revised scope. Do not silently substitute an Iranian provider, a fake successful payment, or an unapproved cash/manual payment method. Sandbox or mock tests alone are not production payment acceptance.
+
+## Scope decisions
+
+The MVP does not include internal chat, automatic exchange conversion, multi-seller carts, complex product variants, automated settlement, carrier integration or a native app. The Post-MVP backlog remains separate. Update this log and the affected FR/AC only after owner approval.

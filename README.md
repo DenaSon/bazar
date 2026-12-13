@@ -1,14 +1,21 @@
-# Racer
+# Bazar | بازار
 
-Rewrite project. **Technical foundation only — product implementation requires explicit owner approval.**
+Afghanistan-focused classifieds and multi-vendor marketplace. Bazar combines local classified listings with direct purchases from approved independent shops.
 
-## Stack and quality
+**Current phase: MVP-00 — documentation and project alignment.** The imported Laravel technical foundation is not a completed product. Product implementation proceeds in approved MVP phases; Post-MVP is excluded.
 
-Laravel 13, PHP 8.4, Livewire 4, Mary UI 2, Tailwind CSS 4, daisyUI 5, Node 24, MySQL 8.4, Pest, Larastan, Pint and Laravel Boost. Dependencies are locked; GitHub Actions verifies both SQLite and MySQL, asset builds, code style, static analysis, dependency audits, real Redis/Horizon/Reverb/Echo smoke tests, Chromium and MCP.
+## Product documentation
+
+- [Product overview and scope](docs/product/OVERVIEW.md)
+- [MVP functional requirements and acceptance criteria](docs/product/MVP.md)
+- [MVP development roadmap and release gate](docs/product/ROADMAP.md)
+- [Post-MVP backlog (not authorized)](docs/product/POST-MVP.md)
+- [Architecture and quality requirements](docs/product/ARCHITECTURE.md)
+- [Open decisions](docs/product/DECISIONS.md)
 
 ## Development
 
-On a trusted Linux/WSL/Git Bash environment with the prerequisites installed:
+Laravel 13, PHP 8.4, Livewire 4, Blade, Mary UI, Tailwind CSS 4 and MySQL 8.4. The inherited daisyUI 5, Pest, Larastan, Pint and Laravel Boost support this stack. SQLite is the local quick-start/testing option.
 
 ```bash
 bash scripts/setup-dev.sh
@@ -16,17 +23,8 @@ php artisan test
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-The default local environment is SQLite. For the separate MySQL development service see the environment guide. The setup script does not reset existing application keys, overwrite .env, run migrations against external databases or push code.
+- [Stack](docs/development/STACK.md) · [Environment](docs/development/ENVIRONMENT.md) · [Workflow](docs/development/WORKFLOW.md)
+- [Baseline checklist](docs/development/BASELINE.md) · [Packages](docs/development/PACKAGES.md) · [Package configuration](docs/development/PACKAGE-CONFIGURATION.md) · [Operations](docs/development/OPERATIONS.md)
+- [Agent instructions](AGENTS.md) · [CI](https://github.com/DenaSon/bazar/actions/workflows/ci.yml)
 
-## Documentation
-
-- [Development stack](docs/development/STACK.md)
-- [Environment and MySQL](docs/development/ENVIRONMENT.md)
-- [Engineering workflow and TDD](docs/development/WORKFLOW.md)
-- [Technical baseline checklist](docs/development/BASELINE.md)
-- [Package configuration and verification](docs/development/PACKAGE-CONFIGURATION.md)
-- [Redis and realtime operations](docs/development/OPERATIONS.md)
-- [Agent instructions](AGENTS.md)
-- [CI runs](https://github.com/DenaSon/racer/actions/workflows/ci.yml)
-
-No production deployment, legacy migration or business functionality is included.
+Some imported runtime identifiers and technical tests still use their original names. MVP-01 will align them in one tested change; do not treat them as Bazar product defaults. Commercial terms and private client documents are intentionally not committed to this public repository.
