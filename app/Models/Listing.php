@@ -8,14 +8,15 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property ListingStatus $status
  * @property ListingPriceType $price_type
  * @property int|null $price_minor
- * @property \Illuminate\Support\Carbon|null $reviewed_at
- * @property \Illuminate\Support\Carbon|null $published_at
- * @property \Illuminate\Support\Carbon|null $expires_at
+ * @property Carbon|null $reviewed_at
+ * @property Carbon|null $published_at
+ * @property Carbon|null $expires_at
  */
 class Listing extends Model
 {
