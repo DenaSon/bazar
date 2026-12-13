@@ -31,3 +31,19 @@ test('the authentication and panel layouts share the same localized theme', func
     ['layouts.panel', 'ps', 'rtl'],
     ['layouts.panel', 'en', 'ltr'],
 ]);
+
+test('shared UI translation keys match across all supported locales', function () {
+    $reference = array_keys(__('ui', [], 'en'));
+    sort($reference);
+
+    foreach (array_keys(config('app.supported_locales')) as $locale) {
+        $messages = __('ui', [], $locale);
+        $keys = array_keys($messages);
+        sort($keys);
+        expect($keys)->toBe($reference);
+
+        foreach ($messages as $message) {
+            expect(trim($message))->not->toBe('');
+        }
+    }
+});

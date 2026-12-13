@@ -40,6 +40,44 @@
     --depth: 0;
     --noise: 0;
 }
+
+@plugin 'daisyui/theme' {
+    name: 'bazar-dark';
+    default: false;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: #172335;
+    --color-base-200: #0e1828;
+    --color-base-300: #2b3c52;
+    --color-base-content: #e8eef6;
+    --color-primary: #5eead4;
+    --color-primary-content: #083b37;
+    --color-secondary: #b6c6d9;
+    --color-secondary-content: #172335;
+    --color-accent: #67e8f9;
+    --color-accent-content: #083344;
+    --color-neutral: #24354b;
+    --color-neutral-content: #f1f5f9;
+    --color-info: #7dd3fc;
+    --color-info-content: #082f49;
+    --color-success: #86efac;
+    --color-success-content: #14532d;
+    --color-warning: #fde68a;
+    --color-warning-content: #713f12;
+    --color-error: #fca5a5;
+    --color-error-content: #7f1d1d;
+
+    --radius-selector: 0.5rem;
+    --radius-field: 0.5rem;
+    --radius-box: 0.75rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
 @source '../../vendor/robsontenorio/mary/src/View/Components/**/*.php';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -200,5 +238,99 @@
     .home-section-nav a,
     .home-section-nav button {
         min-height: 2.75rem;
+    }
+}
+
+
+/* Mobile-first marketplace polish. All surface colors follow the active theme. */
+@layer components {
+    .bazar-theme-toggle {
+        display: grid;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        place-items: center;
+        border: 1px solid var(--color-base-300);
+        border-radius: 0.875rem;
+        background: var(--color-base-100);
+    }
+
+    .bazar-theme-toggle:focus-within {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    .bazar-dock {
+        border-color: var(--color-base-300);
+        background: var(--color-base-100);
+        box-shadow: 0 -12px 40px -24px color-mix(in srgb, var(--color-base-content) 45%, transparent);
+    }
+
+    .bazar-dock .dock-label {
+        font-size: 0.6875rem;
+        line-height: 1.3;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .bazar-dock [aria-current]:not([aria-current="false"]) {
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .bazar-dock a:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+    .bazar-dock-action {
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .market-hero {
+        background-image: radial-gradient(ellipse at 86% 12%, #287d77 0%, transparent 58%),
+            linear-gradient(135deg, #0b343a 0%, #0c5551 100%);
+        box-shadow: 0 20px 48px -36px #083b37;
+    }
+
+    .market-category {
+        --category-tone: var(--color-primary);
+        min-width: 0;
+        overflow: hidden;
+        background: color-mix(in srgb, var(--category-tone) 7%, var(--color-base-100));
+        border-color: color-mix(in srgb, var(--category-tone) 17%, var(--color-base-300));
+    }
+
+    .market-category[data-tone='blue'] { --category-tone: #2563eb; }
+    .market-category[data-tone='violet'] { --category-tone: #7c3aed; }
+    .market-category[data-tone='amber'] { --category-tone: #b45309; }
+    .market-category[data-tone='rose'] { --category-tone: #be185d; }
+    .market-category[data-tone='cyan'] { --category-tone: #0e7490; }
+
+    [data-theme='bazar-dark'] .market-category[data-tone='blue'] { --category-tone: #93c5fd; }
+    [data-theme='bazar-dark'] .market-category[data-tone='violet'] { --category-tone: #c4b5fd; }
+    [data-theme='bazar-dark'] .market-category[data-tone='amber'] { --category-tone: #fcd34d; }
+    [data-theme='bazar-dark'] .market-category[data-tone='rose'] { --category-tone: #f9a8d4; }
+    [data-theme='bazar-dark'] .market-category[data-tone='cyan'] { --category-tone: #67e8f9; }
+
+    .market-category-icon {
+        color: var(--category-tone);
+        background: color-mix(in srgb, var(--category-tone) 13%, var(--color-base-100));
+    }
+
+    .market-category-search input {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .bazar-has-dock {
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 359px) {
+    .bazar-header .bazar-nav > div {
+        padding-inline: 0.5rem;
     }
 }

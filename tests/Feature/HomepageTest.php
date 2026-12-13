@@ -21,6 +21,10 @@ test('the public homepage uses the selected language and presents the honest pro
         ->assertSee(__('home.listings_empty', [], $locale))
         ->assertSee(__('home.shops_empty', [], $locale))
         ->assertSee(__('home.availability', [], $locale))
+        ->assertSee(__('home.category_preview', [], $locale))
+        ->assertSee(__('home.category_search', [], $locale))
+        ->assertSee('id="bazar-mobile-dock"', false)
+        ->assertSee('data-testid="theme-toggle"', false)
         ->assertSee('href="'.route('register').'"', false)
         ->assertSee('href="'.route('login').'"', false)
         ->assertDontSee('href="'.route('dashboard').'"', false);

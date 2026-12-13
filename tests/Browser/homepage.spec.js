@@ -93,3 +93,74 @@ test('scrolling updates the homepage section navigation without requiring a hash
     await expect(page.locator('.home-section-nav a[aria-current="location"]')).toHaveCount(0);
     expect(await page.evaluate(() => window.location.hash)).toBe('');
 });
+
+
+test('marketplace mobile dock links and category preview search are functional', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const dock = page.locator('#bazar-mobile-dock');
+    await expect(dock).toBeVisible();
+    await expect(dock.locator('a')).toHaveCount(5);
+    expect(await dock.evaluate(element => getComputedStyle(element).position)).toBe('fixed');
+    await expect(dock.locator('a').first()).toHaveAttribute('aria-current', 'page');
+    await dock.locator('a[href$="#discover"]').click();
+    await expect(page).toHaveURL(/#discover$/);
+    await expect(dock.locator('a[href$="#discover"]')).toHaveAttribute('aria-current', 'location');
+
+    const search = page.locator('#discover input');
+    const cards = page.locator('#discover [data-category-name]');
+    await expect(cards.filter({ visible: true })).toHaveCount(6);
+    await search.fill('املاک');
+    await expect(cards.filter({ visible: true })).toHaveCount(1);
+    await expect(cards.filter({ visible: true })).toContainText('املاک');
+    await search.fill('zzzz-no-category');
+    await expect(cards.filter({ visible: true })).toHaveCount(0);
+    await expect(page.getByText('در این پیش‌نمایش دسته‌بندی مطابق جستجو یافت نشد.', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'پاک کردن جستجو' }).click();
+    await expect(cards.filter({ visible: true })).toHaveCount(6);
+
+    await dock.locator('a[href$="#market"]').click();
+    await expect(page).toHaveURL(/#market$/);
+    await expect(dock.locator('a[href$="#market"]')).toHaveAttribute('aria-current', 'location');
+
+    await dock.locator('a[href$="/register"]').click();
+    await expect(page).toHaveURL(/\/register$/);
+    await expect(dock.locator('a[href$="/register"]')).toHaveAttribute('aria-current', 'page');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(dock).toBeHidden();
+});
+
+test('Mary theme toggle persists across reload, language and account navigation', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('/');
+    const root = page.locator('html');
+    const toggle = page.getByTestId('theme-toggle');
+    await expect(root).toHaveAttribute('data-theme', 'bazar');
+    const light = await root.evaluate(element => getComputedStyle(element).getPropertyValue('--color-base-100').trim());
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-theme', 'bazar-dark');
+    const dark = await root.evaluate(element => getComputedStyle(element).getPropertyValue('--color-base-100').trim());
+    expect(dark).not.toBe('');
+    expect(dark).not.toBe(light);
+
+    await page.reload();
+    await expect(root).toHaveAttribute('data-theme', 'bazar-dark');
+    for (const [locale, lang, dir] of [['en', 'en', 'ltr'], ['ps', 'ps', 'rtl'], ['fa_AF', 'fa-AF', 'rtl']]) {
+        await page.locator('header select').selectOption(locale);
+        await expect(root).toHaveAttribute('lang', lang);
+        await expect(root).toHaveAttribute('dir', dir);
+        await expect(root).toHaveAttribute('data-theme', 'bazar-dark');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+
+    await page.locator('#bazar-mobile-dock a[href$="/login"]').click();
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(root).toHaveAttribute('data-theme', 'bazar-dark');
+    await toggle.locator('input').focus();
+    await page.keyboard.press('Space');
+    await expect(root).toHaveAttribute('data-theme', 'bazar');
+    await page.reload();
+    await expect(root).toHaveAttribute('data-theme', 'bazar');
+});
