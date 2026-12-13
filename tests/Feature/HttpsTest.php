@@ -31,12 +31,17 @@ test('only a configured ingress proxy can establish the https scheme for signed 
     app()->instance('env', 'production');
     app()->getProvider(AppServiceProvider::class)->boot();
 
+    // Sign against the public origin, not the development APP_URL on port 8000.
+    URL::useOrigin('https://bazar.example.test');
+
     $user = User::factory()->unverified()->create();
     $this->actingAs($user);
     $link = URL::temporarySignedRoute('verification.verify', now()->addMinutes(10), [
         'id' => $user->getKey(),
         'hash' => sha1($user->email),
     ]);
+    expect($link)->toStartWith('https://bazar.example.test/email/verify/');
+
     $upstream = preg_replace('/^https:/', 'http:', $link);
 
     $headers = ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Port' => '443'];
