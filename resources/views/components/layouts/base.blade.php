@@ -20,7 +20,8 @@
     <header>
         <x-nav>
             <x-slot:brand>
-                <a href="{{ url('/') }}" wire:navigate class="text-xl font-bold text-primary">
+                <a href="{{ url('/') }}" wire:navigate class="inline-flex items-center gap-2 text-xl font-extrabold text-primary">
+                    <span class="grid size-8 shrink-0 place-items-center rounded-xl bg-primary text-primary-content"><x-icon name="o-squares-2x2" class="size-5" aria-hidden="true" /></span>
                     {{ __('ui.home_title') }}
                 </a>
             </x-slot:brand>

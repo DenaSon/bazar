@@ -67,3 +67,65 @@
         animation-duration: 0s !important;
     }
 }
+
+/* Homepage-only visual layer; semantic theme tokens remain the source of colors. */
+@layer components {
+    .home-hero {
+        background:
+            radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 55%),
+            var(--color-base-100);
+        box-shadow: 0 16px 48px -36px color-mix(in srgb, var(--color-base-content) 45%, transparent);
+    }
+
+    .home-display {
+        line-height: 1.24;
+        text-wrap: balance;
+    }
+
+    .home-section-title {
+        line-height: 1.35;
+        text-wrap: balance;
+    }
+
+    .home-section {
+        scroll-margin-block-start: 5.5rem;
+    }
+
+    .home-panel {
+        box-shadow: 0 10px 28px -24px color-mix(in srgb, var(--color-base-content) 35%, transparent);
+    }
+
+    .home-section-nav {
+        background: color-mix(in srgb, var(--color-base-100) 96%, transparent);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 26px -22px color-mix(in srgb, var(--color-base-content) 40%, transparent);
+    }
+
+    .bazar-home a:focus-visible,
+    .bazar-home button:focus-visible,
+    .bazar-home summary:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    #sellers a:focus-visible {
+        outline-color: var(--color-neutral-content);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bazar-home .btn {
+        transition-property: background-color, border-color, color, box-shadow;
+        transition-duration: 150ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bazar-home *,
+    .bazar-home *::before,
+    .bazar-home *::after {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}

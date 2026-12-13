@@ -22,3 +22,9 @@ After stage 1 review, refine visual hierarchy, typography, spacing, contrast, re
 - No horizontal overflow at representative phone/tablet/desktop widths.
 - Existing CI security and database checks retained; exact revision must pass before merge.
 - No claim that FR-04 browsing/search or FR-07 shops is complete until their own implementation phases.
+
+## Stage 2 implementation
+
+The existing structure and localized copy are preserved. The hero uses a responsive two-column layout and contrasting Bento pathway tiles; semantic theme colors, larger type, restrained shadows and consistent rounded surfaces carry through the remaining sections. The shared Mary navigation receives a compact provisional brand mark and locale selector. Alpine provides sticky section navigation, hash-based active state with aria-current, outside-click dismissal and existing Escape/focus behavior. CSS limits transitions and respects reduced-motion preferences. No external media or font packages, new dependencies, fabricated data or backend changes. The brand mark is provisional, not approved client branding.
+
+Browser checks extend the existing navigation and locale tests with active link state, narrow-width layouts in each locale, and reduced-motion behavior. Automated rendering/layout assertions do not substitute for an actual visual review; review the page in a real browser before final design acceptance.
