@@ -26,7 +26,12 @@ test('translation maps persist as JSON and can be retrieved and searched in supp
         $probe = TranslatableProbe::create(['name' => $translations])->fresh();
         $other = TranslatableProbe::create(['name' => ['fa_AF' => 'خانه', 'en' => 'Home']]);
 
-        expect($probe->getTranslations('name'))->toBe($translations);
+        // JSON object member order is not guaranteed by the database.
+        $stored = $probe->getTranslations('name');
+        ksort($stored);
+        ksort($translations);
+
+        expect($stored)->toBe($translations);
 
         foreach ($translations as $locale => $value) {
             app()->setLocale($locale);
