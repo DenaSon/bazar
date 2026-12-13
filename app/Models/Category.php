@@ -41,7 +41,12 @@ class Category extends Model
     {
         // Fail closed on a broken hierarchy, a disabled ancestor or invalid depth.
         $node = $this;
-        for ($depth = $this->depth; $depth >= 0 && $depth <= self::MAX_DEPTH; $depth--) {
+        $depth = $this->depth;
+        if ($depth > self::MAX_DEPTH) {
+            return false;
+        }
+
+        while (true) {
             if (! $node->is_active || $node->depth !== $depth) {
                 return false;
             }
@@ -56,9 +61,8 @@ class Category extends Model
             }
 
             $node = $parent;
+            $depth--;
         }
-
-        return false;
     }
 
     /** @return HasMany<CategoryAttribute, $this> */

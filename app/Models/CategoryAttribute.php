@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Translatable\HasTranslations;
 
+/**
+ * @property AttributeType $type
+ * @property array<int, array{key: string, name: array<string, string>}>|null $options
+ */
 class CategoryAttribute extends Model
 {
     use HasTranslations;

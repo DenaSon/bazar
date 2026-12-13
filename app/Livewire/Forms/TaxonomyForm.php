@@ -60,6 +60,7 @@ class TaxonomyForm extends Form
             'categories' => Category::query()->findOrFail($id),
             'locations' => Location::query()->findOrFail($id),
             'attributes' => CategoryAttribute::query()->findOrFail($id),
+            default => abort(404),
         };
         // Identifiers, parents and attribute types are immutable once created.
         if ($record !== null) {
@@ -78,6 +79,7 @@ class TaxonomyForm extends Form
             'categories' => 'categories',
             'locations' => 'locations',
             'attributes' => 'category_attributes',
+            default => abort(404),
         };
         $unique = Rule::unique($table, $section === 'attributes' ? 'key' : 'slug')->ignore($id);
         if ($section === 'attributes') {
@@ -115,6 +117,7 @@ class TaxonomyForm extends Form
                     'categories' => new Category,
                     'locations' => new Location,
                     'attributes' => new CategoryAttribute,
+                    default => abort(404),
                 };
                 $before = $target->getRawOriginal();
                 if ($record === null) {

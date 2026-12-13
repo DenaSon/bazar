@@ -74,6 +74,7 @@ class Taxonomy extends Component
             'categories' => Category::query()->findOrFail($id),
             'attributes' => CategoryAttribute::query()->findOrFail($id),
             'locations' => Location::query()->findOrFail($id),
+            default => abort(404),
         };
         $this->cancel();
         $this->editingId = $id;
@@ -125,6 +126,7 @@ class Taxonomy extends Component
             'categories' => Category::query()->with('parent'),
             'attributes' => CategoryAttribute::query()->with('category'),
             'locations' => Location::query()->with('parent'),
+            default => abort(404),
         };
         $term = mb_substr(trim($this->search), 0, 100);
         if ($term !== '') {
