@@ -88,7 +88,8 @@ test('listing wizard validates every step and saves an idempotent private pendin
             $component->set('form.'.$field, $value);
         }
     }
-    $component->call('next')->assertHasNoErrors()->assertSet('step', 3);
+    $component->call('next')->assertHasNoErrors()->assertSet('step', 3)
+        ->call('next')->assertHasNoErrors()->assertSet('step', 4);
     $this->assertDatabaseCount('listings', 0);
     $component->call('submit')->assertHasNoErrors()->assertSee(__('listing.submitted'));
     $listing = Listing::query()->sole();

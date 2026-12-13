@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\Listings\ListingImages;
 use App\Enums\ListingPriceType;
 use App\Enums\ListingStatus;
 use Illuminate\Database\Eloquent\Builder;
@@ -9,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * @property ListingStatus $status
@@ -18,8 +21,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $published_at
  * @property Carbon|null $expires_at
  */
-class Listing extends Model
+class Listing extends Model implements HasMedia
 {
+    use InteractsWithMedia;
+
     // All writes go through explicitly authorized, validated actions.
     protected $guarded = ['*'];
 
@@ -32,6 +37,7 @@ class Listing extends Model
     ];
 
     protected $hidden = [
+        'media',
         'submission_key',
         'contact_phone',
         'contact_url',
@@ -43,6 +49,14 @@ class Listing extends Model
         'reviewer',
         'owner',
     ];
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection(ListingImages::COLLECTION)
+            ->useDisk(ListingImages::DISK)
+            ->storeConversionsOnDisk(ListingImages::DISK)
+            ->acceptsMimeTypes(array_keys(ListingImages::MIME_EXTENSIONS));
+    }
 
     protected function casts(): array
     {

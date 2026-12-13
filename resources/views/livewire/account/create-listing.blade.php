@@ -12,6 +12,9 @@
                 <p class="text-base-content/80">{{ __('listing.submitted_hint') }}</p>
                 <p class="text-sm">{{ __('listing.reference', ['id' => $submittedId]) }}</p>
                 <div class="flex flex-wrap justify-center gap-2">
+                    @if ($canManageSubmitted)
+                        <x-button :label="__('listing.manage_images')" :link="route('listings.images', $submittedId)" icon="o-photo" class="btn-primary min-h-11 rounded-xl" />
+                    @endif
                     <x-button :label="__('account.dashboard')" :link="route('dashboard')" class="btn-primary min-h-11 rounded-xl" />
                     <x-button :label="__('listing.create_another')" :link="route('listings.create')" class="btn-outline min-h-11 rounded-xl" no-wire-navigate />
                 </div>
@@ -20,7 +23,7 @@
     @else
         <x-card id="listing-editor" class="account-surface border border-base-300 !rounded-[1.5rem] !p-4 sm:!p-8">
             <ol class="steps mb-6 w-full text-xs sm:text-sm" aria-label="{{ __('listing.progress') }}">
-                @foreach (['selection', 'details', 'preview'] as $index => $section)
+                @foreach (['selection', 'details', 'images', 'preview'] as $index => $section)
                     <li @class(['step', 'step-primary' => $step >= $index + 1])
                         @if ($step === $index + 1) aria-current="step" @endif>
                         {{ __('listing.step_'.$section) }}
@@ -28,7 +31,7 @@
                 @endforeach
             </ol>
 
-            <x-form wire:submit="{{ $step === 3 ? 'submit' : 'next' }}" no-separator>
+            <x-form wire:submit="{{ $step === 4 ? 'submit' : 'next' }}" no-separator>
                 <x-errors :title="__('listing.validation_error')" role="alert" />
 
                 @if ($step === 1)
@@ -92,6 +95,15 @@
                             <x-checkbox :label="__('listing.show_contact_url')" wire:model="form.show_contact_url" />
                         </div>
                     </div>
+                @elseif ($step === 3)
+                    <div class="space-y-4" wire:key="listing-step-images">
+                        <h2 class="text-xl font-bold">{{ __('listing.step_images') }}</h2>
+                        <p class="text-sm leading-relaxed text-base-content/75">{{ __('listing.images_hint', ['count' => \App\Actions\Listings\ListingImages::maxCount(), 'size' => \App\Actions\Listings\ListingImages::maxKilobytes()]) }}</p>
+                        <x-file :label="__('listing.choose_images')" :aria-label="__('listing.choose_images')" wire:model="uploads" accept="image/jpeg,image/png,image/webp" multiple />
+                        <x-button :label="__('listing.add_images')" icon="o-plus" wire:click="addImages" spinner="addImages" class="btn-outline min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                        @error('images') <p class="text-sm text-error" role="alert">{{ $message }}</p> @enderror
+                        @include('livewire.account.partials.staged-images', ['editableImages' => true])
+                    </div>
                 @else
                     <div class="space-y-5" wire:key="listing-step-preview">
                         <h2 class="text-xl font-bold">{{ __('listing.step_preview') }}</h2>
@@ -128,6 +140,7 @@
                                 @endif
                             </div>
                         </div>
+                        @include('livewire.account.partials.staged-images', ['editableImages' => false])
                         <x-alert icon="o-information-circle" class="alert-info" :title="__('listing.review_notice')" />
                     </div>
                 @endif
@@ -139,7 +152,7 @@
                         @else
                             <x-button :label="__('taxonomy.cancel')" :link="route('dashboard')" class="btn-ghost min-h-11 rounded-xl" />
                         @endif
-                        <x-button type="submit" :label="$step === 3 ? __('listing.submit') : __('listing.next')" :spinner="$step === 3 ? 'submit' : 'next'" class="btn-primary min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                        <x-button type="submit" :label="$step === 4 ? __('listing.submit') : __('listing.next')" :spinner="$step === 4 ? 'submit' : 'next'" class="btn-primary min-h-11 rounded-xl" wire:loading.attr="disabled" />
                     </div>
                 </x-slot:actions>
             </x-form>

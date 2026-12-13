@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class SubmitListing
 {
@@ -158,52 +159,64 @@ class SubmitListing
         ];
     }
 
-    /** @param array<string, mixed> $input */
-    public function execute(User $actor, array $input, string $submissionKey): Listing
+    /**
+     * @param array<string, mixed> $input
+     * @param array<mixed> $images
+     */
+    public function execute(User $actor, array $input, string $submissionKey, array $images = []): Listing
     {
         Gate::forUser($actor)->authorize('create', Listing::class);
         Validator::make(['submission_key' => $submissionKey], ['submission_key' => ['required', 'uuid']])->validate();
 
-        return DB::transaction(function () use ($actor, $input, $submissionKey): Listing {
-            // Serialize repeated submissions from the same account, and recheck
-            // authorization against a freshly loaded user inside the transaction.
-            $owner = User::query()->lockForUpdate()->findOrFail($actor->id);
-            Gate::forUser($owner)->authorize('create', Listing::class);
+        $written = [];
+        $media = app(ListingImages::class);
+        try {
+            return DB::transaction(function () use ($actor, $input, $submissionKey, $images, $media, &$written): Listing {
+                // Serialize repeated submissions from the same account, and recheck
+                // authorization against a freshly loaded user inside the transaction.
+                $owner = User::query()->lockForUpdate()->findOrFail($actor->id);
+                Gate::forUser($owner)->authorize('create', Listing::class);
 
-            $existing = Listing::query()->ownedBy($owner)->where('submission_key', $submissionKey)->lockForUpdate()->first();
-            if ($existing !== null) {
-                return $existing;
-            }
+                $existing = Listing::query()->ownedBy($owner)->where('submission_key', $submissionKey)->lockForUpdate()->first();
+                if ($existing !== null) {
+                    return $existing;
+                }
 
-            $selection = $this->selection($input, true);
-            $details = $this->details($input, $selection['category'], true);
-            $values = $details['attribute_values'];
-            unset($details['attribute_values']);
+                $selection = $this->selection($input, true);
+                $details = $this->details($input, $selection['category'], true);
+                $values = $details['attribute_values'];
+                unset($details['attribute_values']);
 
-            $listing = new Listing;
-            $listing->forceFill([
-                ...$details,
-                'user_id' => $owner->id,
-                'category_id' => $selection['category']->id,
-                'location_id' => $selection['location']->id,
-                'submission_key' => $submissionKey,
-                'status' => ListingStatus::PendingReview,
-            ])->save();
-
-            foreach ($values as $attributeId => $value) {
-                $record = new ListingAttributeValue;
-                $record->forceFill([
-                    'listing_id' => $listing->id,
-                    'category_attribute_id' => $attributeId,
-                    'value' => $value,
+                $listing = new Listing;
+                $listing->forceFill([
+                    ...$details,
+                    'user_id' => $owner->id,
+                    'category_id' => $selection['category']->id,
+                    'location_id' => $selection['location']->id,
+                    'submission_key' => $submissionKey,
+                    'status' => ListingStatus::PendingReview,
                 ])->save();
-            }
 
-            activity('listings')->performedOn($listing)->causedBy($owner)
-                ->event('submitted')->log('listings.submitted');
+                foreach ($values as $attributeId => $value) {
+                    $record = new ListingAttributeValue;
+                    $record->forceFill([
+                        'listing_id' => $listing->id,
+                        'category_attribute_id' => $attributeId,
+                        'value' => $value,
+                    ])->save();
+                }
 
-            return $listing;
-        }, 3);
+                $media->attach($listing, $images, $written);
+
+                activity('listings')->performedOn($listing)->causedBy($owner)
+                    ->event('submitted')->log('listings.submitted');
+
+                return $listing;
+            });
+        } catch (Throwable $exception) {
+            $media->cleanup($written);
+            throw $exception;
+        }
     }
 
     private function location(int $id, bool $lock): ?Location

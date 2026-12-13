@@ -37,8 +37,38 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
     await page.getByLabel('Phone number', { exact: true }).fill('+93700123456');
     await page.locator('main input[type="checkbox"]').first().check();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    const files = await page.evaluate(() => [20, 30].map(width => {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = 20;
+        canvas.getContext('2d').fillRect(0, 0, width, 20);
+        return canvas.toDataURL('image/png').split(',')[1];
+    }));
+    await page.locator('main input[type="file"]').setInputFiles(files.map((file, index) => ({
+        name: 'image-' + index + '.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(file, 'base64'),
+    })));
+    await page.getByRole('button', { name: 'Add images', exact: true }).click();
+    const staged = page.getByTestId('staged-images');
+    await expect(staged.locator('img')).toHaveCount(2);
+    await staged.getByRole('button', { name: 'Move later', exact: true }).first().click();
+    await staged.locator('img').first().scrollIntoViewIfNeeded();
+    await expect.poll(() => staged.locator('img').first().evaluate(img => img.naturalWidth)).toBe(30);
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Browser fixture listing' })).toBeVisible();
     await page.getByRole('button', { name: 'Send for review', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Listing submitted' })).toBeVisible();
     await expect(page.getByText('Pending review', { exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Manage images', exact: true }).click();
+    await expect(page).toHaveURL(/\/listings\/\d+\/images$/);
+    const saved = page.getByTestId('saved-images');
+    await expect(saved.locator('img')).toHaveCount(2);
+    await saved.locator('img').first().scrollIntoViewIfNeeded();
+    await expect.poll(() => saved.locator('img').first().evaluate(img => img.naturalWidth)).toBe(30);
+    await saved.getByRole('button', { name: 'Move later', exact: true }).first().click();
+    await expect.poll(() => saved.locator('img').first().evaluate(img => img.naturalWidth)).toBe(20);
+    page.once('dialog', dialog => dialog.accept());
+    await saved.getByRole('button', { name: 'Remove image', exact: true }).first().click();
+    await expect(saved.locator('img')).toHaveCount(1);
 });

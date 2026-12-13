@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Account;
 
+use App\Actions\Listings\ListingImages;
 use App\Actions\Listings\SubmitListing;
 use App\Livewire\Forms\ListingForm;
 use App\Models\Category;
@@ -17,11 +18,19 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 #[Layout('layouts.panel')]
 class CreateListing extends Component
 {
+    use WithFileUploads;
+
     public ListingForm $form;
+
+    public array $uploads = [];
+
+    #[Locked]
+    public array $images = [];
 
     #[Locked]
     public int $step = 1;
@@ -67,7 +76,7 @@ class CreateListing extends Component
     public function next(): void
     {
         $this->authorizeActor();
-        abort_unless($this->submittedId === null && $this->step < 3, 403);
+        abort_unless($this->submittedId === null && $this->step < 4, 403);
 
         $submission = app(SubmitListing::class);
         try {
@@ -78,12 +87,45 @@ class CreateListing extends Component
             throw $exception;
         }
 
-        if ($this->step === 2) {
+        if ($this->step >= 2) {
             $submission->details($this->form->all(), $selection['category']);
+        }
+
+        if ($this->step === 3) {
+            $this->addImages();
+            app(ListingImages::class)->validateFiles($this->images);
         }
 
         $this->resetValidation();
         $this->step++;
+    }
+
+    public function addImages(): void
+    {
+        $this->authorizeActor();
+        abort_unless($this->step === 3 && $this->submittedId === null, 403);
+        app(ListingImages::class)->validateFiles($this->uploads, count($this->images));
+        $this->images = array_values([...$this->images, ...$this->uploads]);
+        $this->uploads = [];
+        $this->resetValidation('images');
+    }
+
+    public function removeImage(int $index): void
+    {
+        $this->authorizeActor();
+        abort_unless($this->step === 3 && $this->submittedId === null && isset($this->images[$index]), 403);
+        array_splice($this->images, $index, 1);
+        $this->resetValidation('images');
+    }
+
+    public function moveImage(int $index, int $direction): void
+    {
+        $this->authorizeActor();
+        abort_unless($this->step === 3 && $this->submittedId === null && in_array($direction, [-1, 1], true) && isset($this->images[$index]), 403);
+        $target = $index + $direction;
+        if (isset($this->images[$target])) {
+            [$this->images[$index], $this->images[$target]] = [$this->images[$target], $this->images[$index]];
+        }
     }
 
     public function back(): void
@@ -98,7 +140,7 @@ class CreateListing extends Component
     public function submit(): void
     {
         $actor = $this->authorizeActor();
-        abort_unless($this->step === 3, 403);
+        abort_unless($this->step === 4, 403);
 
         if ($this->submittedId !== null) {
             return;
@@ -111,9 +153,9 @@ class CreateListing extends Component
         RateLimiter::hit($key, 60);
 
         try {
-            $listing = app(SubmitListing::class)->execute($actor, $this->form->all(), $this->submissionKey);
+            $listing = app(SubmitListing::class)->execute($actor, $this->form->all(), $this->submissionKey, $this->images);
         } catch (ValidationException $exception) {
-            $this->step = 2;
+            $this->step = array_key_exists('images', $exception->errors()) ? 3 : 2;
             foreach (['category_id', 'province_id', 'city_id', 'area_id'] as $field) {
                 if (array_key_exists('form.'.$field, $exception->errors())) {
                     $this->step = 1;
@@ -126,12 +168,15 @@ class CreateListing extends Component
 
         $this->submittedId = $listing->id;
         $this->form->reset();
+        $this->images = [];
+        $this->uploads = [];
         $this->resetValidation();
     }
 
     public function render(): View
     {
-        $this->authorizeActor();
+        $actor = $this->authorizeActor();
+        $submitted = $this->submittedId === null ? null : Listing::query()->ownedBy($actor)->find($this->submittedId);
 
         $category = $this->selectedCategory();
         $province = $this->selectedLocation($this->form->province_id, 0, null);
@@ -139,6 +184,7 @@ class CreateListing extends Component
         $area = $city === null ? null : $this->selectedLocation($this->form->area_id, 2, $city->id);
 
         return view('livewire.account.create-listing', [
+            'canManageSubmitted' => $submitted !== null && Gate::forUser($actor)->allows('view', $submitted) && Gate::forUser($actor)->allows('update', $submitted),
             'categories' => $this->step === 1 ? $this->categoryOptions($category) : [],
             'provinces' => $this->step === 1 ? $this->locationOptions(0, null) : [],
             'cities' => $this->step === 1 && $province !== null ? $this->locationOptions(1, $province->id) : [],
