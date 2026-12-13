@@ -12,6 +12,8 @@ SESSION_DRIVER=database
 BROADCAST_CONNECTION=null
 ```
 
+MySQL and MariaDB schema creation explicitly uses InnoDB, regardless of the server's default storage engine. Keep utf8mb4 and strict SQL mode. Existing MyISAM tables are not converted automatically: back up and inspect data and migration history before any manual repair. A failed initial migration may leave a partially created users table; never use migrate:fresh on a database with valuable data.
+
 Set the database credentials and HTTPS application URL separately. Keep the existing application key. Deploy from the lockfiles, run pending migrations and refresh configuration caches. The web document root must be public/; persist the application storage and protect its permissions.
 
 Run the standard Laravel worker under the process manager:
