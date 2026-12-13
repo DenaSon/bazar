@@ -2,8 +2,8 @@
 
 use App\Enums\AccountRole;
 use App\Models\User;
-use Illuminate\Contracts\Console\Kernel;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Contracts\Console\Kernel;
 
 require __DIR__.'/../../vendor/autoload.php';
 
