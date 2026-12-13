@@ -115,6 +115,8 @@ test('submission rejects incompatible hierarchy attributes amounts and unsafe co
         ['attribute_values' => []],
         ['attribute_values' => [$fixture['attribute']->id => 'unknown']],
         ['attribute_values' => [$fixture['attribute']->id => 'used', 999999 => 'forged']],
+        ['title' => ' a '],
+        ['description' => '         a'],
         ['price' => '1.001'],
         ['price' => '-1'],
         ['currency' => 'EUR'],
@@ -171,4 +173,19 @@ test('listing translation keys match across all supported locales', function () 
     foreach (['fa_AF', 'ps'] as $locale) {
         expect(array_keys(trans('listing', [], $locale)))->toBe($keys);
     }
+});
+
+
+test('wizard returns to selection when the selected taxonomy becomes unavailable', function () {
+    $fixture = submissionFixture();
+    $this->actingAs(User::factory()->create()->assignRole(AccountRole::User->value));
+    $component = Livewire::test(CreateListing::class);
+    foreach (['category_id', 'province_id', 'city_id', 'area_id'] as $field) {
+        $component->set('form.'.$field, $fixture['input'][$field]);
+    }
+
+    $component->call('next')->assertSet('step', 2);
+    $fixture['category']->update(['is_active' => false]);
+    $component->call('next')->assertHasErrors('form.category_id')->assertSet('step', 1);
+    $this->assertDatabaseCount('listings', 0);
 });

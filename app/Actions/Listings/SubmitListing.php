@@ -76,6 +76,12 @@ class SubmitListing
      */
     public function details(array $input, Category $category, bool $lock = false): array
     {
+        foreach (['title', 'description'] as $field) {
+            if (is_string($input[$field] ?? null)) {
+                $input[$field] = trim($input[$field]);
+            }
+        }
+
         $definitions = $this->attributes($category, $lock);
         $rules = [
             'form.title' => ['required', 'string', 'min:3', 'max:160'],
@@ -208,7 +214,7 @@ class SubmitListing
     private function categoryAvailable(Category $category, bool $lock): bool
     {
         $depth = $category->depth;
-        if ($depth < 0 || $depth > Category::MAX_DEPTH) {
+        if (! in_array($depth, range(0, Category::MAX_DEPTH), true)) {
             return false;
         }
 

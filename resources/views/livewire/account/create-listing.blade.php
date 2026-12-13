@@ -109,7 +109,7 @@
                                 <span class="text-sm">{{ __('listing.'.$form->price_type) }}</span>
                             </p>
                             @foreach ($definitions as $definition)
-                                @if (filled($form->attribute_values[$definition->id] ?? null))
+                                @if (is_string($form->attribute_values[$definition->id] ?? null) && filled($form->attribute_values[$definition->id]))
                                     @php($value = $form->attribute_values[$definition->id])
                                     @if ($definition->type === \App\Enums\AttributeType::Select)
                                         @php($option = collect($definition->options ?? [])->firstWhere('key', $value))

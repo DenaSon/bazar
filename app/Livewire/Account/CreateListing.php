@@ -70,7 +70,14 @@ class CreateListing extends Component
         abort_unless($this->submittedId === null && $this->step < 3, 403);
 
         $submission = app(SubmitListing::class);
-        $selection = $submission->selection($this->form->all());
+        try {
+            $selection = $submission->selection($this->form->all());
+        } catch (ValidationException $exception) {
+            $this->step = 1;
+
+            throw $exception;
+        }
+
         if ($this->step === 2) {
             $submission->details($this->form->all(), $selection['category']);
         }
