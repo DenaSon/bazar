@@ -23,3 +23,7 @@ The configuration and test code were imported. Previous repository CI runs are n
 Fortify and Sanctum technical registration does not implement Bazar authentication. Shetabit Payment is inactive and no gateway is approved; it is not evidence of support for Afghan merchants/currencies. MVP-01 preserves locked dependencies; select the actual provider in MVP-08 after merchant and currency verification. Redis/Horizon/Reverb are optional infrastructure, not authorization for internal chat. Product scope is defined in [MVP.md](../product/MVP.md).
 
 MVP-01 tests exact minor amounts using AFN and USD as candidate currencies only. This does not approve currencies, define the final monetary schema or enable a gateway.
+
+## Bazar multilingual content foundation
+
+MVP-02A-L10N adds the explicitly registered Spatie Translatable provider. See [LOCALIZATION.md](LOCALIZATION.md) for the approved split between Laravel interface translations and database JSON translations, supported locale keys, fallback and validation. No translation tables or production content models are introduced by this foundation.

@@ -13,6 +13,7 @@ This is the inherited installation inventory, not an approval to use every packa
 | laravel/horizon | v5.52.0 |
 | shetabit/payment | v7.0.0 |
 | spatie/laravel-sitemap | 8.2.0 |
+| spatie/laravel-translatable | 6.15.0 (MVP-02A-L10N; CI pending) |
 | laravel/scout | v11.11.0 |
 | brick/money | 0.15.2 |
 

@@ -110,3 +110,7 @@ MVP-01B acceptance: shared app/auth/panel layouts and theme, no new dependencies
 - Mary UI: https://mary-ui.com/docs/installation ; https://mary-ui.com/docs/components/form ; https://mary-ui.com/docs/components/toast
 - daisyUI 5: https://daisyui.com/docs/themes/ ; https://daisyui.com/docs/config/ ; https://daisyui.com/components/
 - Installed-source catalog: [UI-COMPONENTS.md](UI-COMPONENTS.md).
+
+## Managed content translation
+
+Use [LOCALIZATION.md](LOCALIZATION.md): Laravel language files for UI; Spatie Translatable JSON attributes for approved multilingual database content. Use Mary UI tabs for three-locale editorial forms when appropriate, validate all required translations on the server, and do not silently translate or overwrite user-generated text.
