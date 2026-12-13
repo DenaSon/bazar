@@ -14,8 +14,6 @@
         "brick/money": "^0.15.2",
         "laravel/fortify": "^1.44",
         "laravel/framework": "^13.46",
-        "laravel/horizon": "^5.52",
-        "laravel/reverb": "^1.14",
         "laravel/sanctum": "^4.5",
         "laravel/scout": "^11.11",
         "laravel/tinker": "^3.0",
@@ -91,13 +89,10 @@
                 "laravel/fortify",
                 "spatie/laravel-medialibrary",
                 "laravel/sanctum",
-                "laravel/reverb",
-                "laravel/horizon",
                 "shetabit/payment",
                 "spatie/laravel-sitemap",
                 "laravel/scout",
                 "laravel/passkeys",
-                "laravel/sentinel",
                 "spatie/laravel-translatable"
             ]
         }

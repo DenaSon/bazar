@@ -30,6 +30,6 @@ Logical modules: Identity, Taxonomy/Locations, Classifieds, Marketplace/Catalog,
 - Inventory adjustments and financial records require transactional updates and replay/concurrency tests. Audit logs are not the financial ledger.
 - Admin controls moderation and seller approval; public access must never bypass those gates.
 - UTC for persisted timestamps; Asia/Kabul is the MVP-01 display timezone; the technical locale codes are fa_AF, ps and en. The final translations and product-level language preference behavior are verified in later phases.
-- Use the existing locked stack and database-backed search/queue/cache where sufficient. Redis/Horizon/Reverb may remain technical optional components; they are not MVP feature requirements. No product chat channels.
+- Use the existing locked stack and database-backed search/queue/cache where sufficient. The owner removed Horizon and Reverb. Redis is an optional framework driver, not a runtime dependency. Standard database queue workers and database-backed cache and sessions are sufficient for MVP. No product chat channels.
 
 See [development stack](../development/STACK.md), [workflow](../development/WORKFLOW.md) and [decisions](DECISIONS.md).

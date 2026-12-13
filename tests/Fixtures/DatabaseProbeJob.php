@@ -4,9 +4,9 @@ namespace Tests\Fixtures;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Redis;
+use Illuminate\Support\Facades\Cache;
 
-class RedisProbeJob implements ShouldQueue
+class DatabaseProbeJob implements ShouldQueue
 {
     use Queueable;
 
@@ -14,6 +14,6 @@ class RedisProbeJob implements ShouldQueue
 
     public function handle(): void
     {
-        Redis::connection('queue')->setex($this->probeKey, 120, 'processed');
+        Cache::store('database')->put($this->probeKey, 'processed', 120);
     }
 }
