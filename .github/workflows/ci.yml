@@ -61,7 +61,7 @@ jobs:
             composer-files-${{ runner.os }}-${{ runner.arch }}-php84-
       - name: Validate development setup
         run: |
-          for script in scripts/setup-dev.sh .devcontainer/setup.sh scripts/check-services.sh scripts/check-boost.sh scripts/auto-merge.sh; do bash -n "$script"; done
+          for script in scripts/setup-dev.sh .devcontainer/setup.sh scripts/check-services.sh scripts/check-boost.sh scripts/auto-merge.sh scripts/post-deploy.sh scripts/check-post-deploy.sh; do bash -n "$script"; done
           BAZAR_MYSQL_PASSWORD=ci_config_validation docker compose -f compose.dev.yaml config --quiet
           BAZAR_REDIS_PASSWORD=ci_config_validation docker compose -f compose.redis.yaml config --quiet
       - name: Install locked dependencies
@@ -116,6 +116,10 @@ jobs:
         env:
           BAZAR_SERVICE_SMOKE: '1'
         run: bash scripts/check-services.sh
+      - name: Production startup smoke
+        env:
+          BAZAR_POST_DEPLOY_SMOKE: '1'
+        run: bash scripts/check-post-deploy.sh
       - name: Verify Boost MCP
         run: bash scripts/check-boost.sh
 

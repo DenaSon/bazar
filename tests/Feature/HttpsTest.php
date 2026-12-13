@@ -8,26 +8,35 @@ use Illuminate\Support\Facades\URL;
 uses(RefreshDatabase::class);
 
 test('production generates https asset and route URLs even over an http upstream', function () {
+    config(['app.url' => 'https://bazar.example.test', 'app.asset_url' => 'http://bazar.example.test']);
     app()->instance('env', 'production');
     app()->getProvider(AppServiceProvider::class)->boot();
 
     expect(asset('build/assets/probe.css'))->toStartWith('https://')
         ->and(route('login'))->toStartWith('https://');
 
-    $this->get('http://localhost/')
+    $response = $this->get('http://bazar.example.test/register')
         ->assertOk()
-        ->assertSee('https://localhost/bazar-mark.svg', false)
-        ->assertDontSee('http://localhost/bazar-mark.svg', false);
+        ->assertHeader('Content-Security-Policy', 'upgrade-insecure-requests')
+        ->assertSee('https://bazar.example.test/bazar-mark.svg', false)
+        ->assertDontSee('http://bazar.example.test', false);
+
+    $html = $response->getContent();
+
+    expect($html)->toMatch('/data-update-uri="https:\/\/bazar\.example\.test\/livewire-[^"]+\/update"/')
+        ->toMatch('/data-module-url="https:\/\/bazar\.example\.test\/livewire-[^"]+"/');
 });
 
 test('local and test environments retain http URL generation', function () {
     expect(app()->environment())->toBe('testing')
         ->and(asset('build/assets/probe.css'))->toStartWith('http://')
         ->and(route('login'))->toStartWith('http://');
+
+    $this->get('/register')->assertOk()->assertHeaderMissing('Content-Security-Policy');
 });
 
 test('only a configured ingress proxy can establish the https scheme for signed verification', function () {
-    config(['trustedproxy.proxies' => '10.0.0.10']);
+    config(['trustedproxy.proxies' => '10.0.0.10', 'app.url' => 'https://bazar.example.test']);
     app()->instance('env', 'production');
     app()->getProvider(AppServiceProvider::class)->boot();
 
