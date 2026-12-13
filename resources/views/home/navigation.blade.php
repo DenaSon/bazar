@@ -3,6 +3,10 @@
         active: window.location.hash.slice(1),
         syncActive() {
             if (this.open) return;
+            if (window.scrollY <= 1) {
+                this.active = '';
+                return;
+            }
             const threshold = Math.max(112, this.$el.getBoundingClientRect().bottom + 24);
             let current = '';
             for (const section of ['how-it-works', 'discover', 'market', 'sellers', 'faq']) {
@@ -13,7 +17,7 @@
             this.active = current;
         }
     }"
-    x-on:scroll.window.throttle.100ms="syncActive()"
+    x-on:scroll.window.debounce.75ms="syncActive()"
     x-on:resize.window.debounce.100ms="syncActive()"
     x-on:hashchange.window="active = window.location.hash.slice(1)"
     x-on:keydown.escape.window="if (open) { open = false; $refs.toggle.focus() }"

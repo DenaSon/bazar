@@ -83,8 +83,13 @@ test('homepage respects reduced motion and marks desktop section navigation', as
 test('scrolling updates the homepage section navigation without requiring a hash change', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
-    await page.evaluate(() => document.getElementById('discover').scrollIntoView());
+    await page.evaluate(async () => {
+        await document.fonts.ready;
+        document.getElementById('discover').scrollIntoView();
+    });
     await expect(page.locator('.home-section-nav').getByRole('link', { name: 'دسته‌بندی‌ها' })).toHaveAttribute('aria-current', 'location');
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.locator('.home-section-nav a[aria-current="location"]')).toHaveCount(0);
+    expect(await page.evaluate(() => window.location.hash)).toBe('');
 });
