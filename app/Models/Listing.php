@@ -32,6 +32,7 @@ class Listing extends Model
     ];
 
     protected $hidden = [
+        'submission_key',
         'contact_phone',
         'contact_url',
         'show_phone',

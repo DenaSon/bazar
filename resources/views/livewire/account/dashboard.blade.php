@@ -8,6 +8,18 @@
         <p class="mt-2 leading-loose">{{ __('account.dashboard_hint') }}</p>
     </x-card>
 
+    @can('create', \App\Models\Listing::class)
+        <x-card id="dashboard-listings" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-lg font-bold">{{ __('listing.create') }}</h2>
+                    <p class="mt-1 text-sm leading-relaxed text-base-content/75">{{ __('listing.subtitle') }}</p>
+                </div>
+                <x-button :label="__('listing.create')" icon="o-plus" :link="route('listings.create')" class="btn-primary min-h-11 shrink-0 rounded-xl" />
+            </div>
+        </x-card>
+    @endcan
+
     <div class="grid gap-4 sm:grid-cols-2">
         <x-card id="dashboard-profile" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-6">
             <x-icon name="o-identification" class="mb-3 size-8 text-primary" aria-hidden="true" />

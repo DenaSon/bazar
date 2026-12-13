@@ -13,12 +13,15 @@
         <span class="dock-label">{{ __('ui.dock_categories') }}</span>
     </a>
     @php($startRoute = auth()->check() ? (auth()->user()->hasVerifiedEmail() ? 'dashboard' : 'verification.notice') : 'register')
+    @can('create', \App\Models\Listing::class)
+        @php($startRoute = 'listings.create')
+    @endcan
     <a href="{{ route($startRoute) }}" class="bazar-dock-action"
         @if (request()->routeIs($startRoute)) aria-current="page" @endif>
         <span class="grid size-9 place-items-center rounded-xl bg-primary text-primary-content">
             <x-icon :name="auth()->check() ? 'o-squares-plus' : 'o-plus'" class="size-5" aria-hidden="true" />
         </span>
-        <span class="dock-label">{{ __('ui.dock_start') }}</span>
+        <span class="dock-label">{{ $startRoute === 'listings.create' ? __('listing.create') : __('ui.dock_start') }}</span>
     </a>
     <a href="{{ route('home') }}#market"
         @if (request()->routeIs('home')) x-bind:aria-current="section === '#market' ? 'location' : null" @endif>

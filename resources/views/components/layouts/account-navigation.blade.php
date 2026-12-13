@@ -19,6 +19,9 @@
             @else
                 <a href="{{ route('verification.notice') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('account.verify_email') }}</a>
             @endif
+            @can('create', \App\Models\Listing::class)
+                <a href="{{ route('listings.create') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('listing.create') }}</a>
+            @endcan
             @can('manage-taxonomy')
                 <a href="{{ route('admin.taxonomy') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('taxonomy.admin') }}</a>
             @endcan

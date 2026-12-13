@@ -18,7 +18,8 @@ The latest proposal states a five-week overall estimate but still contains an ol
 | MVP-03 | Week 2 | Categories, attributes, locations and admin shell (FR-03, FR-13 partial) | Admin create/update/disable, translations, access, validation and hierarchy tests; approved seed data pending | Merged; PR #11 CI green |
 | MVP-03-UI | Week 2 | Marketplace visual polish, mobile dock, dark theme and category preview discovery (FR-04/11 partial) | Theme persistence, working links, preview filtering, mobile RTL/LTR browser checks and owner device review | Merged; PR #17 CI green; owner approved initial appearance |
 | MVP-04 | Week 2 | Listing lifecycle, media, moderation and counts (FR-02) | Owner/admin policies; state/media/publication tests | Pending |
-| MVP-04A | Week 2 | Listing schema, model relations, state and price types, Spatie role/permission baseline and ownership policy | SQLite/MySQL schema and authorization tests; no public mutation or browse routes yet | In review |
+| MVP-04A | Week 2 | Listing schema, model relations, state and price types, Spatie role/permission baseline and ownership policy | SQLite/MySQL schema and authorization tests; no public mutation or browse routes yet | Merged; PR #18 CI green |
+| MVP-04B | Week 2 | Authorized multi-step listing submission, dynamic specifications, price/contact validation and preview | Livewire and database acceptance, idempotency, taxonomy reference integrity and full CI | In review |
 | MVP-05 | Week 2 | Public listing browse, search, favorites, contact, reports/support (FR-04/05) | Published-only visibility; filter/ownership/report tests | Pending |
 | MVP-06 | Week 3 | Seller application, approval, shops, products and stock (FR-07/08) | Cross-seller isolation and product availability tests | Pending |
 | MVP-07 | Week 3–4 | Single-shop/currency cart, checkout, orders, manual fulfillment (FR-09/10) | Amount integrity, inventory concurrency, order-state and ownership tests | Pending |

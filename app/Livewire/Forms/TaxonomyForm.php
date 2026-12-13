@@ -113,10 +113,20 @@ class TaxonomyForm extends Form
 
         try {
             DB::transaction(function () use ($section, $record): void {
-                $target = $record ?? match ($section) {
+                // Listing submission locks its category before reading attribute definitions.
+                // Match that order when changing the attribute catalog.
+                if ($section === 'attributes') {
+                    Category::query()->lockForUpdate()->findOrFail((int) $this->parentId);
+                }
+
+                $target = $record === null ? match ($section) {
                     'categories' => new Category,
                     'locations' => new Location,
                     'attributes' => new CategoryAttribute,
+                } : match ($section) {
+                    'categories' => Category::query()->lockForUpdate()->findOrFail($record->id),
+                    'locations' => Location::query()->lockForUpdate()->findOrFail($record->id),
+                    'attributes' => CategoryAttribute::query()->lockForUpdate()->findOrFail($record->id),
                 };
                 $before = $target->getRawOriginal();
                 if ($record === null) {
@@ -149,6 +159,10 @@ class TaxonomyForm extends Form
                 $target->setTranslations('name', $this->name);
                 $target->is_active = $this->isActive;
                 if ($target instanceof CategoryAttribute) {
+                    if ($target->exists && $target->type === AttributeType::Select
+                        && $target->listingValues()->whereNotIn('value', array_column($this->options, 'key'))->lockForUpdate()->first() !== null) {
+                        throw ValidationException::withMessages(['form.options' => __('listing.referenced_option')]);
+                    }
                     $target->is_required = $this->isRequired;
                     $target->options = $this->type === AttributeType::Select->value ? $this->options : null;
                 }

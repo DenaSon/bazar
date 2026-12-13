@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Account\CreateListing;
 use App\Livewire\Account\Dashboard;
 use App\Livewire\Account\Profile;
 use App\Livewire\Admin\Taxonomy;
@@ -33,6 +34,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 
     Route::livewire('/profile', Profile::class)->name('profile');
     Route::livewire('/dashboard', Dashboard::class)->middleware('verified')->name('dashboard');
+
+    Route::livewire('/listings/create', CreateListing::class)->middleware(['verified', 'can:create,App\\Models\\Listing'])->name('listings.create');
 
     Route::livewire('/admin/taxonomy', Taxonomy::class)->middleware(['verified', 'can:manage-taxonomy'])->name('admin.taxonomy');
 
