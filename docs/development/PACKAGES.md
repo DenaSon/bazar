@@ -1,6 +1,6 @@
-# Approved packages — installation inventory
+# Imported packages — installation inventory
 
-This is the historical locked installation inventory. For subsequent verified configuration, provider registration, migrations and browser coverage see [PACKAGE-CONFIGURATION.md](PACKAGE-CONFIGURATION.md). No product features or production credentials are included.
+This is the inherited installation inventory, not an approval to use every package in Bazar. For subsequent verified configuration, provider registration, migrations and browser coverage see [PACKAGE-CONFIGURATION.md](PACKAGE-CONFIGURATION.md). No product features or production credentials are included.
 
 | Composer package | Locked version |
 | --- | --- |
@@ -24,7 +24,7 @@ This is the historical locked installation inventory. For subsequent verified co
 
 pusher-js is the transport dependency for Laravel Echo/Reverb. Playwright Chromium is installed and exercised in CI. Providers are explicitly registered rather than auto-discovered; payment and passkeys remain inactive.
 
-Redis, queue worker and Reverb foundations have been configured and tested in disposable CI services. Production policies, storage collections, live payment credentials, API contracts, service capacity and product search scope remain deferred.
+Redis, queue worker and Reverb foundations are configured in the imported code; verify them in Bazar CI. Production policies, storage collections, live payment credentials, API contracts, service capacity and product search scope remain deferred.
 
 Existing locked PHP version changes:
 - None.
@@ -33,3 +33,5 @@ Existing locked npm version changes:
 - None.
 
 Verification before commit: existing route table unchanged, Composer validation and platform requirements, asset build, Pint, Larastan, SQLite and MySQL tests, Boost MCP handshake, dependency audits and Playwright CLI version.
+
+MVP-01 must review dependency necessity and keep lockfiles coherent. Do not enable an unapproved payment provider, realtime product channels or API/token features simply because the dependency is installed. Preserve existing tests until a reviewed dependency change proves the replacement.

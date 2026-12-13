@@ -1,0 +1,26 @@
+# MVP development roadmap
+
+The owner approves phases individually. A completed imported technical baseline is not a completed Bazar MVP. Product requirements and acceptance IDs are in [MVP.md](MVP.md).
+
+The latest proposal states a five-week overall estimate but still contains an older twelve-week breakdown. The five-week grouping below is a provisional engineering plan, subject to owner confirmation; it does not change commercial terms or waive scope. Gateway access, content and acceptance delays can affect the schedule.
+
+| Phase | Target | Scope | Exit criteria | State |
+| --- | --- | --- | --- | --- |
+| MVP-00 | Week 1 | Align product docs, agent rules, scope and roadmap | No previous product requirements in active docs; approved scope traceable | In review |
+| MVP-01 | Week 1 | Bazar technical foundation and identity, language direction, locale/timezone decisions, base UI, dependency review, CI | Bazar config and tooling consistent; exact revision green; no unapproved integrations | Pending |
+| MVP-02 | Week 1 | Accounts, roles, profile, auth and language preference (FR-01, FR-11 partial) | Auth and access tests; role isolation; locale persistence | Pending |
+| MVP-03 | Week 2 | Categories, attributes, locations and admin shell (FR-03, FR-13 partial) | Admin CRUD/validation and hierarchy tests | Pending |
+| MVP-04 | Week 2 | Listing lifecycle, media, moderation and counts (FR-02) | Owner/admin policies; state/media/publication tests | Pending |
+| MVP-05 | Week 2 | Public listing browse, search, favorites, contact, reports/support (FR-04/05) | Published-only visibility; filter/ownership/report tests | Pending |
+| MVP-06 | Week 3 | Seller application, approval, shops, products and stock (FR-07/08) | Cross-seller isolation and product availability tests | Pending |
+| MVP-07 | Week 3–4 | Single-shop/currency cart, checkout, orders, manual fulfillment (FR-09/10) | Amount integrity, inventory concurrency, order-state and ownership tests | Pending |
+| MVP-08 | Week 4 | One approved gateway, commission, manual settlement, paid ads (FR-06/12, FR-11 currency) | Verified/idempotent callbacks; money, inventory and settlement tests; provider sandbox check if available | Pending |
+| MVP-09 | Week 5 | Complete admin, localization, policies, SEO, responsive review and release (FR-11/13 and NFRs) | End-to-end acceptance, MySQL and CI green; deployment/backup and client handover | Pending |
+
+## Gates and sequencing
+
+- Before payment implementation, resolve gateway/merchant access, supported currencies, monetary units and settlement/commission rules. Provider-independent tests do not constitute live integration.
+- Establish roles, localization and money primitives early; do not build unrelated generic frameworks.
+- For each phase: select FR/AC, create a short-lived branch, add tests, implement the smallest complete flow, review diff, run CI, and merge only after approval and verified green checks.
+- Track phase status here when actually verified. A draft/open PR is not a completed phase. No Post-MVP implementation in this roadmap.
+- Release only when all agreed MVP FRs pass, third-party prerequisites are resolved, and owner accepts the delivered scope; provide source, deployment instructions, user/seller/admin interfaces and initial admin training.

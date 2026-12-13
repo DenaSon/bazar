@@ -2,13 +2,13 @@
 
 ## Scope and approvals
 
-Only infrastructure, tooling, documentation and technical verification are authorized at the current stage. Do not create business modules, migrations, screens, API routes or product features without the owner explicitly authorizing implementation.
+MVP-00 authorizes documentation alignment only. Subsequent product work requires owner approval of the next phase in [ROADMAP.md](../product/ROADMAP.md). Link all product changes to [MVP.md](../product/MVP.md); [POST-MVP.md](../product/POST-MVP.md) is not authorized.
 
 ## Branches and reviews
 
-Create a short-lived branch from master (e.g. chore/tooling or feat/FR-XXX once authorized), commit focused changes, open a pull request, review the diff and wait for the Racer CI verify check before merging. Do not force-push or delete master. This convention is documented; actual branch protection must be configured by a repository administrator.
+Create a short-lived branch from master (e.g. chore/tooling or feat/FR-XXX once authorized), commit focused changes, open a pull request, review the diff and wait for the repository CI verify check before merging. Do not force-push or delete master. This convention is documented; actual branch protection must be configured by a repository administrator.
 
-Recommended protection: target master; require pull requests and the verify status check from Racer CI; require current branch checks before merge; block force pushes and deletion. For a solo maintainer do not require a reviewer count that prevents merging. In private repositories availability depends on the GitHub plan.
+Recommended protection: target master; require pull requests and the verify status check from repository CI; require current branch checks before merge; block force pushes and deletion. For a solo maintainer do not require a reviewer count that prevents merging. Confirm actual repository settings; documentation does not enable branch protection.
 
 ## Test-driven development
 

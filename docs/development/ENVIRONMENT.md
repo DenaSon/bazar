@@ -1,16 +1,18 @@
 # Development environment
 
-## Defaults
+## Current inherited defaults (not Bazar product decisions)
 
 - PHP 8.4, Composer 2, Node.js 24 and npm.
-- Application locale: fa; fallback: en. Initial generic validation translations are partial; untranslated framework messages may use English.
-- Internal application timezone: UTC. Default display timezone: Asia/Tehran. The display configuration is a convention, not a date conversion implementation.
+- Current application locale: fa; fallback: en. MVP-01 will align Dari/Pashto/English locale support. Initial generic validation translations are partial; untranslated framework messages may use English.
+- Internal application timezone: UTC. Current display timezone: Asia/Tehran. Target is Afghanistan (Asia/Kabul), pending the MVP-01 coordinated config/test update. The display configuration is a convention, not a date conversion implementation.
 - SQLite is the zero-configuration local default. MySQL 8.4 is the intended database engine.
 - .env.example is a development template, not a deployment configuration. Production must disable debug, use distinct credentials and a separate environment.
 
 Run `bash scripts/setup-dev.sh` in a trusted clone. It uses committed lockfiles and creates a fresh local SQLite database only when it creates a fresh .env. Existing environments are not automatically migrated.
 
 ## Optional standalone MySQL service (Docker)
+
+The following database names are the actual inherited configuration. MVP-01 will rename them consistently with Compose, scripts, CI and tests; do not change just the commands in this guide.
 
 This service is for development only; Docker must be available in the chosen environment. No software needs to be installed on the project owner's personal machine if an appropriate cloud environment is used.
 
