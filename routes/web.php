@@ -34,7 +34,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::livewire('/profile', Profile::class)->name('profile');
     Route::livewire('/dashboard', Dashboard::class)->middleware('verified')->name('dashboard');
 
-    Route::livewire('/admin/taxonomy', Taxonomy::class)->middleware(['verified', 'can:access-admin'])->name('admin.taxonomy');
+    Route::livewire('/admin/taxonomy', Taxonomy::class)->middleware(['verified', 'can:manage-taxonomy'])->name('admin.taxonomy');
 
     Route::post('/logout', function (Request $request) {
         Auth::logout();

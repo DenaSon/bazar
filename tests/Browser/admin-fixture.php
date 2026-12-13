@@ -2,8 +2,8 @@
 
 use App\Enums\AccountRole;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Contracts\Console\Kernel;
-use Spatie\Permission\Models\Role;
 
 require __DIR__.'/../../vendor/autoload.php';
 
@@ -26,6 +26,6 @@ if (! $app->environment('testing')
     throw new RuntimeException('Only isolated browser admin fixtures are permitted.');
 }
 
-Role::findOrCreate(AccountRole::Admin->value, 'web');
+app(DatabaseSeeder::class)->run();
 User::factory()->create(['email' => $email, 'password' => $password, 'locale' => 'en'])
     ->assignRole(AccountRole::Admin->value);

@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Actions\Auth\CreateNewUser;
 use App\Actions\Auth\ResetUserPassword;
+use App\Enums\AccessPermission;
 use App\Enums\AccountRole;
+use App\Models\Listing;
 use App\Models\User;
+use App\Policies\ListingPolicy;
 use App\Support\ProductionUrls;
 use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
@@ -31,8 +34,15 @@ class AppServiceProvider extends ServiceProvider
     {
         ProductionUrls::configure();
 
-        Gate::define('access-admin', fn (User $user): bool => $user->hasVerifiedEmail() && $user->hasRole(AccountRole::Admin->value));
-        Gate::define('access-seller', fn (User $user): bool => $user->hasRole(AccountRole::Seller->value));
+        Gate::define('access-admin', fn (User $user): bool => $user->hasVerifiedEmail()
+            && $user->hasRole(AccountRole::Admin->value)
+            && $user->can(AccessPermission::AdminAccess->value));
+        Gate::define('access-seller', fn (User $user): bool => $user->hasVerifiedEmail()
+            && $user->hasRole(AccountRole::Seller->value)
+            && $user->can(AccessPermission::SellerAccess->value));
+        Gate::define('manage-taxonomy', fn (User $user): bool => $user->can('access-admin')
+            && $user->can(AccessPermission::TaxonomyManage->value));
+        Gate::policy(Listing::class, ListingPolicy::class);
 
         app(Translatable::class)
             ->fallback(fallbackLocale: (string) config('app.fallback_locale'), fallbackAny: false)
