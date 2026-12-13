@@ -43,7 +43,7 @@ class Register extends Component
 
         $this->reset('password', 'password_confirmation');
         Auth::login($user);
-        request()->session()->regenerate();
+        session()->regenerate(true);
         event(new Registered($user));
 
         $this->redirectRoute('verification.notice');

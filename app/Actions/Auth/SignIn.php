@@ -34,6 +34,6 @@ class SignIn
         }
 
         RateLimiter::clear($key);
-        request()->session()->regenerate();
+        session()->regenerate(true);
     }
 }

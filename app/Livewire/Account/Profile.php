@@ -101,7 +101,7 @@ class Profile extends Component
             'remember_token' => Str::random(60),
         ])->save();
 
-        request()->session()->regenerate();
+        session()->regenerate(true);
         $this->reset('currentPassword', 'password', 'password_confirmation');
         $this->success(__('account.password_changed'));
     }
