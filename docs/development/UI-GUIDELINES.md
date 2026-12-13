@@ -21,7 +21,7 @@ All interactive screens and workflows are full-stack Livewire slices: backend, U
 
 - `resources/views/components/layouts/base.blade.php`: one document root, locale HTML attributes, shared Mary Nav, Vite, Livewire assets, accessible skip link and a single Mary Toast host.
 - `layouts.app`: public pages; `layouts.auth`: responsive Mary Card for authentication with a desktop-only introduction; `layouts.panel`: shared user/seller/admin panel shell, optional navigation slot. These layouts do not create auth routes, roles or product functionality. Use Livewire full-page layout selection (`#[Layout]` or the supported route/page layout API); the default namespace `layouts::app` maps to the existing public layout. Build actual role navigation with Mary Menu/Main/Drawer when routes are implemented and authorized.
-- `resources/css/app.css`: a provisional named light daisyUI theme (`bazar`). Use semantic utility classes, not hard-coded per-page colors. Final client brand can replace the centralized tokens without rewriting screens.
+- `resources/css/app.css`: provisional named light and dark daisyUI themes (`bazar` and `bazar-dark`). Use semantic utility classes, not hard-coded per-page colors. Final client brand can replace the centralized tokens without rewriting screens.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ All interactive screens and workflows are full-stack Livewire slices: backend, U
 | info / success | #075985 / #166534 | Information / confirmation |
 | warning / error | #854d0e / #b91c1c | Attention / error |
 
-Content colors for semantic strong colors are white. Field/selector radius 0.5rem, box radius 0.75rem, border 1px. Prefer restrained borders and shadows, generous spacing, consistent section headers and a single clear primary action. Dark mode is not enabled; if approved later, add a corresponding named theme with contrast and persistence tests.
+Content colors for semantic strong colors are white. Field/selector radius 0.5rem, box radius 0.75rem, border 1px. Prefer restrained borders and shadows, generous spacing, consistent section headers and a single clear primary action. The owner approved dark mode in MVP-03-UI: Mary ThemeToggle selects the named light/dark themes, persists locally, and preserves locale direction. Mobile consumer navigation uses the daisyUI Dock; reserve safe-area space and provide real accessible destinations only.
 
 MVP-02B-3 adds the self-hosted variable Vazirmatn 33.003 for RTL, with Noto Sans Arabic / Noto Naskh Arabic / Tahoma / Arial fallbacks. English retains Noto Sans / system sans. The unmodified upstream WOFF2 is pinned to commit 83629f877e8f084cc07b47030b5d3a0ff06c76ec under SIL OFL 1.1 (license in resources/fonts/OFL.txt); Vite bundles the local asset, with font-display: swap. No external font service. Verify actual Dari/Pashto glyph rendering and native-speaker copy before release. Source: https://github.com/rastikerdar/vazirmatn/tree/v33.003.
 

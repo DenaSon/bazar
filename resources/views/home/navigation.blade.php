@@ -9,7 +9,7 @@
             }
             const threshold = Math.max(112, this.$el.getBoundingClientRect().bottom + 24);
             let current = '';
-            for (const section of ['how-it-works', 'discover', 'market', 'sellers', 'faq']) {
+            for (const section of ['discover', 'how-it-works', 'market', 'sellers', 'faq']) {
                 const element = document.getElementById(section);
                 if (element && element.getBoundingClientRect().top <= threshold) current = section;
             }
@@ -23,7 +23,7 @@
     x-on:keydown.escape.window="if (open) { open = false; $refs.toggle.focus() }"
     x-on:click.outside="open = false"
     class="home-section-nav sticky top-2 z-20 rounded-2xl border border-base-300 p-2 sm:top-3">
-    @php($sections = ['how-it-works' => 'nav_paths', 'discover' => 'nav_discover', 'market' => 'nav_market', 'sellers' => 'nav_sellers', 'faq' => 'nav_faq'])
+    @php($sections = ['discover' => 'nav_discover', 'how-it-works' => 'nav_paths', 'market' => 'nav_market', 'sellers' => 'nav_sellers', 'faq' => 'nav_faq'])
 
     <ul class="hidden flex-wrap items-center justify-center gap-1 sm:flex">
         @foreach ($sections as $section => $label)
