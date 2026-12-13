@@ -15,13 +15,14 @@ use Shetabit\Payment\Provider\PaymentServiceProvider;
 
 uses(RefreshDatabase::class);
 
-test('authentication endpoints and passkeys remain unavailable', function () {
+test('only explicit web authentication endpoints are exposed', function () {
     expect(Fortify::$registersRoutes)->toBeFalse()
         ->and(config('fortify.views'))->toBeFalse()
         ->and(config('fortify.features'))->toBe(['two-factor-authentication'])
         ->and(config('sanctum.routes'))->toBeFalse()
-        ->and(Route::has('login'))->toBeFalse()
-        ->and(Route::has('register'))->toBeFalse()
+        ->and(Route::has('login'))->toBeTrue()
+        ->and(Route::has('register'))->toBeTrue()
+        ->and(Route::has('two-factor.login'))->toBeFalse()
         ->and(Route::has('sanctum.csrf-cookie'))->toBeFalse();
 });
 

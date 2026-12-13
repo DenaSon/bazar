@@ -2,7 +2,7 @@
 
 Afghanistan-focused classifieds and multi-vendor marketplace. Bazar combines local classified listings with direct purchases from approved independent shops.
 
-**Current phase: MVP-01C — CI performance and standards (in review).** The imported Laravel technical foundation is not a completed product. Product implementation proceeds in approved MVP phases; Post-MVP is excluded.
+**Current phase: MVP-02A — identity and accounts (in review).** The imported Laravel technical foundation is not a completed product. Product implementation proceeds in approved MVP phases; Post-MVP is excluded.
 
 ## Product documentation
 
@@ -28,4 +28,4 @@ php artisan serve --host=127.0.0.1 --port=8000
 - [UI guidelines](docs/development/UI-GUIDELINES.md) · [Component inventory](docs/development/UI-COMPONENTS.md)
 - [Agent instructions](AGENTS.md) · [CI](https://github.com/DenaSon/bazar/actions/workflows/ci.yml)
 
-The development default is Dari (fa_AF), with Pashto and English UI foundations and Asia/Kabul display timezone. User language switching and authentication are later product work. Review CI for the exact revision before claiming verification. Commercial terms and private client documents are intentionally not committed to this public repository.
+The development default is Dari (fa_AF), with Pashto and English UI foundations and Asia/Kabul display timezone. MVP-02A adds user language switching and provisional email-based authentication; the production verification/recovery provider is not yet approved. The public homepage is a separate MVP-02B phase. Review CI for the exact revision before claiming verification. Commercial terms and private client documents are intentionally not committed to this public repository.

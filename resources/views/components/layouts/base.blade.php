@@ -21,6 +21,18 @@
                     {{ __('ui.home_title') }}
                 </a>
             </x-slot:brand>
+            <x-slot:actions class="!gap-2 flex-wrap justify-end">
+                <livewire:locale-switcher />
+                @auth
+                    <x-button :label="__('account.profile')" :link="route('profile')" class="btn-ghost btn-sm" />
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-button type="submit" :label="__('account.logout')" class="btn-ghost btn-sm" />
+                    </form>
+                @else
+                    <x-button :label="__('account.login')" :link="route('login')" class="btn-primary btn-sm" />
+                @endauth
+            </x-slot:actions>
         </x-nav>
     </header>
 
