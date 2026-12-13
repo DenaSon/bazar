@@ -61,8 +61,9 @@ test('database search and sitemap defaults require no external services', functi
         ->and(config('sitemap.execute_javascript'))->toBeFalse();
 });
 
-test('the money library preserves exact integer minor amounts', function () {
-    $amount = Money::ofMinor(100, 'IRR')->plus(Money::ofMinor(25, 'IRR'));
+test('the money library preserves exact integer minor amounts for candidate currencies', function (string $currency) {
+    $amount = Money::ofMinor(100, $currency)->plus(Money::ofMinor(25, $currency));
 
-    expect((string) $amount->getMinorAmount())->toBe('125');
-});
+    expect((string) $amount->getMinorAmount())->toBe('125')
+        ->and($amount->getCurrency()->getCurrencyCode())->toBe($currency);
+})->with(['AFN', 'USD']);

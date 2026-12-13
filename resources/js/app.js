@@ -8,7 +8,7 @@ if (import.meta.env.VITE_REVERB_ENABLED === 'true') {
     const scheme = import.meta.env.VITE_REVERB_SCHEME;
 
     if (!key || !host || !Number.isInteger(port) || port < 1 || port > 65535 || !['http', 'https'].includes(scheme)) {
-        throw new Error('Invalid Racer Reverb client configuration');
+        throw new Error('Invalid Bazar Reverb client configuration');
     }
 
     window.Pusher = Pusher;

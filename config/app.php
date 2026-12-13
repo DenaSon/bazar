@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Racer'),
+    'name' => env('APP_NAME', 'Bazar'),
 
     /*
     |--------------------------------------------------------------------------
@@ -67,7 +67,7 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
-    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Tehran'),
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Asia/Kabul'),
 
     /*
     |--------------------------------------------------------------------------
@@ -80,7 +80,13 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'fa'),
+    'locale' => env('APP_LOCALE', 'fa_AF'),
+
+    'supported_locales' => [
+        'fa_AF' => ['label' => 'دری', 'direction' => 'rtl'],
+        'ps' => ['label' => 'پښتو', 'direction' => 'rtl'],
+        'en' => ['label' => 'English', 'direction' => 'ltr'],
+    ],
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

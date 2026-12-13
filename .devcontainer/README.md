@@ -11,4 +11,4 @@ php artisan serve --host=0.0.0.0 --port=8000
 
 See [development stack](../docs/development/STACK.md), [workflow](../docs/development/WORKFLOW.md) and [MySQL configuration](../docs/development/ENVIRONMENT.md). Stop the Codespace when idle. Container startup on a real Codespace must be verified separately.
 
-The inherited container label and runtime defaults will be aligned in MVP-01. Codespaces startup must be verified for this repository; no successful Bazar startup is claimed.
+MVP-01 aligns the container label and runtime defaults with Bazar. Review existing untracked .env settings manually; setup does not overwrite them. Codespaces startup must be verified for this repository; no successful Bazar startup is claimed.

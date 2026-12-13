@@ -34,4 +34,4 @@ fi
 npm ci --no-audit --no-fund
 npm run build
 php artisan --version
-echo "Racer development environment ready."
+echo "Bazar development environment ready."

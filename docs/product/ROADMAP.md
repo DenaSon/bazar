@@ -6,8 +6,8 @@ The latest proposal states a five-week overall estimate but still contains an ol
 
 | Phase | Target | Scope | Exit criteria | State |
 | --- | --- | --- | --- | --- |
-| MVP-00 | Week 1 | Align product docs, agent rules, scope and roadmap | No previous product requirements in active docs; approved scope traceable | In review |
-| MVP-01 | Week 1 | Bazar technical foundation and identity, language direction, locale/timezone decisions, base UI, dependency review, CI | Bazar config and tooling consistent; exact revision green; no unapproved integrations | Pending |
+| MVP-00 | Week 1 | Align product docs, agent rules, scope and roadmap | No previous product requirements in active docs; approved scope traceable | Merged (documentation) |
+| MVP-01 | Week 1 | Bazar technical foundation and identity, language direction, locale/timezone decisions, base UI, dependency review, CI | Bazar config and tooling consistent; exact revision green; no unapproved integrations | In review |
 | MVP-02 | Week 1 | Accounts, roles, profile, auth and language preference (FR-01, FR-11 partial) | Auth and access tests; role isolation; locale persistence | Pending |
 | MVP-03 | Week 2 | Categories, attributes, locations and admin shell (FR-03, FR-13 partial) | Admin CRUD/validation and hierarchy tests | Pending |
 | MVP-04 | Week 2 | Listing lifecycle, media, moderation and counts (FR-02) | Owner/admin policies; state/media/publication tests | Pending |

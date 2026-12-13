@@ -29,7 +29,7 @@ def receive(expected_id):
             return response['result']
     raise RuntimeError('MCP response not received')
 try:
-    send({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'racer-ci','version':'1.0'}}})
+    send({'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'bazar-ci','version':'1.0'}}})
     result = receive(1)
     assert 'serverInfo' in result, result
     send({'jsonrpc':'2.0','method':'notifications/initialized'})

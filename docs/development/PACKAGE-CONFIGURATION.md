@@ -20,4 +20,6 @@ Explicit provider registration is intentional; keep auto-discovery exclusions in
 
 The configuration and test code were imported. Previous repository CI runs are not Bazar verification and are not listed as successful Bazar runs. Run the existing full CI against the Bazar revision. Do not weaken tests to accommodate a rename.
 
-Fortify and Sanctum technical registration does not implement Bazar authentication. Shetabit Payment is inactive and no gateway is approved; it is not evidence of support for Afghan merchants/currencies. Review packages and provider choice in MVP-01 and MVP-08. Redis/Horizon/Reverb are optional infrastructure, not authorization for internal chat. Product scope is defined in [MVP.md](../product/MVP.md).
+Fortify and Sanctum technical registration does not implement Bazar authentication. Shetabit Payment is inactive and no gateway is approved; it is not evidence of support for Afghan merchants/currencies. MVP-01 preserves locked dependencies; select the actual provider in MVP-08 after merchant and currency verification. Redis/Horizon/Reverb are optional infrastructure, not authorization for internal chat. Product scope is defined in [MVP.md](../product/MVP.md).
+
+MVP-01 tests exact minor amounts using AFN and USD as candidate currencies only. This does not approve currencies, define the final monetary schema or enable a gateway.
