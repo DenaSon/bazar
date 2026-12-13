@@ -37,7 +37,9 @@ php tests/Browser/database-probe.php enqueue
 php artisan queue:work database --once --queue=foundation-probe --tries=1 --timeout=30 --sleep=0
 php tests/Browser/database-probe.php check
 npm run build
-php -S 127.0.0.1:8765 -t public tests/Browser/router.php >"$scratch/app.log" 2>&1 &
+# Livewire uses a fake upload disk in the testing environment. Real HTTP requests
+# must use the normal upload implementation; CLI fixtures still use testing.
+APP_ENV=browser-smoke php -S 127.0.0.1:8765 -t public tests/Browser/router.php >"$scratch/app.log" 2>&1 &
 app_pid=$!
 for i in $(seq 1 30); do
     kill -0 "$app_pid"

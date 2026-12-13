@@ -20,6 +20,20 @@
         </x-card>
     @endcan
 
+    @if ($imageListings->isNotEmpty())
+        <x-card id="dashboard-listing-images" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5">
+            <h2 class="mb-3 text-lg font-bold">{{ __('listing.recent_pending') }}</h2>
+            <div class="grid gap-2">
+                @foreach ($imageListings as $imageListing)
+                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-base-300 p-3">
+                        <p class="min-w-0 break-words font-medium">{{ $imageListing->title }}</p>
+                        <x-button :label="__('listing.manage_images')" :link="route('listings.images', $imageListing)" icon="o-photo" class="btn-outline min-h-11 rounded-xl" />
+                    </div>
+                @endforeach
+            </div>
+        </x-card>
+    @endif
+
     <div class="grid gap-4 sm:grid-cols-2">
         <x-card id="dashboard-profile" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-6">
             <x-icon name="o-identification" class="mb-3 size-8 text-primary" aria-hidden="true" />
