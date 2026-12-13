@@ -9,6 +9,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property ListingStatus $status
+ * @property ListingPriceType $price_type
+ * @property int|null $price_minor
+ * @property \Illuminate\Support\Carbon|null $reviewed_at
+ * @property \Illuminate\Support\Carbon|null $published_at
+ * @property \Illuminate\Support\Carbon|null $expires_at
+ */
 class Listing extends Model
 {
     // All writes go through explicitly authorized, validated actions.
