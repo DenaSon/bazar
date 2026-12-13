@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="mx-auto flex min-h-screen max-w-3xl flex-col items-start justify-center gap-4 px-6 py-12">
-        <h1 class="text-4xl font-bold">{{ __('ui.home_title') }}</h1>
-        <p class="text-lg text-base-content/70">{{ __('ui.home_description') }}</p>
-    </main>
+    <section class="mx-auto flex min-h-[50vh] max-w-3xl flex-col justify-center">
+        <x-card class="border border-base-300">
+            <x-header :title="__('ui.home_title')" use-h1 size="text-3xl sm:text-4xl" class="!mb-4" />
+            <p class="text-lg text-base-content">{{ __('ui.home_description') }}</p>
+        </x-card>
+    </section>
 @endsection

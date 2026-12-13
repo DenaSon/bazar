@@ -31,3 +31,17 @@ test('RTL layout, Mary UI, Livewire, Alpine and Reverb/Echo work in Chromium', a
     await expect.poll(() => page.evaluate(() => window.foundationReceived), { timeout: 10_000 }).toBe('ok');
     await page.evaluate(() => window.Echo.disconnect());
 });
+
+test('the public Bazar shell applies the theme without mobile overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'bazar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('بازار');
+    await expect(page.locator('main .card')).toBeVisible();
+    const themeColor = await page.locator('html').evaluate(element =>
+        getComputedStyle(element).getPropertyValue('--color-primary').trim()
+    );
+    expect(themeColor).not.toBe('');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
