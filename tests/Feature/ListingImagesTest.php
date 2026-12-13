@@ -6,7 +6,6 @@ use App\Enums\AccountRole;
 use App\Enums\ListingStatus;
 use App\Livewire\Account\ManageListingImages;
 use App\Models\Category;
-use App\Models\Listing;
 use App\Models\Location;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;

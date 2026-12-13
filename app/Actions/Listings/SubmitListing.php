@@ -160,8 +160,8 @@ class SubmitListing
     }
 
     /**
-     * @param array<string, mixed> $input
-     * @param array<mixed> $images
+     * @param  array<string, mixed>  $input
+     * @param  array<mixed>  $images
      */
     public function execute(User $actor, array $input, string $submissionKey, array $images = []): Listing
     {

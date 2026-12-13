@@ -103,8 +103,8 @@ class ListingImages
      * Caller holds the listing lock (or is creating it in the same transaction).
      * Random directories let the caller clean up filesystem writes on rollback.
      *
-     * @param array<mixed> $files
-     * @param list<string> $written
+     * @param  array<mixed>  $files
+     * @param  list<string>  $written
      */
     public function attach(Listing $listing, array $files, array &$written): void
     {
