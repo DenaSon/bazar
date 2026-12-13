@@ -7,7 +7,7 @@ The proposal is the business source of truth. Do not invent client choices. This
 | D-01 | Branding | Repository is Bazar; final commercial brand, visual identity and assets to be supplied/approved | MVP-01 |
 | D-02 | Localization | Dari, Pashto, English confirmed in proposal; technical defaults implemented: fa_AF, ps, en; Asia/Kabul display timezone. Locale preference persistence merged in MVP-02A; owner approved Spatie Translatable for managed content. Full content translations and native-speaker review remain pending | MVP-01/02A |
 | D-03 | Auth | Email/password, signed email verification and password broker are implemented as the provisional development path; production email service and final account identifier require owner confirmation. Optional phone is unverified contact only. No SMS or phone-only login is implemented. | MVP-02A / release |
-| D-04 | Taxonomy and locations | Initial category/attribute catalog and Afghanistan province/city/area data to be approved | MVP-03 |
+| D-04 | Taxonomy and locations | Initial category/attribute catalog and Afghanistan province/city/area data still require approval. MVP-03 implements editable multilingual records and hierarchy without inventing seed data | MVP-03 |
 | D-05 | Listing policy | Media limits, expiry, edit/review behavior, view-count rules, tariff and promotion duration | MVP-04/08 |
 | D-06 | Currency | AFN and USD are candidates, not fixed contract values; approve currency set, minor-unit precision and rounding | MVP-01/08 |
 | D-07 | Shop and shipping | Required seller data, fulfillment rules, fixed/seller-set delivery charges and allowed order transitions | MVP-06/07 |
