@@ -10,11 +10,11 @@
     </nav>
 
     @if ($editing)
-        <x-card class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-7" wire:key="taxonomy-editor-{{ $section }}-{{ $editingId ?? 'new' }}">
+        <x-card id="taxonomy-editor" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-7" wire:key="taxonomy-editor-{{ $section }}-{{ $editingId ?? 'new' }}">
             <h2 class="mb-5 text-xl font-bold">{{ $editingId === null ? __('taxonomy.create') : __('taxonomy.edit') }}</h2>
             <x-form wire:submit="save" no-separator>
                 <x-errors :title="__('taxonomy.validation_error')" role="alert" />
-                <x-input :label="__('taxonomy.slug')" :hint="__('taxonomy.slug_hint')" wire:model="form.slug" dir="ltr" :readonly="$editingId !== null" required />
+                <x-input :label="__('taxonomy.slug')" :aria-label="__('taxonomy.slug')" :hint="__('taxonomy.slug_hint')" wire:model="form.slug" dir="ltr" :readonly="$editingId !== null" required />
 
                 @if ($editingId === null)
                     <x-input :label="__('taxonomy.parent_search')" :hint="__('taxonomy.parent_search_hint')" wire:model.live.debounce.300ms="parentSearch" icon="o-magnifying-glass" />
@@ -72,7 +72,7 @@
         </x-card>
     @endif
 
-    <x-card class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-7">
+    <x-card id="taxonomy-records" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-7">
         <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="text-xl font-bold">{{ __('taxonomy.'.$section) }}</h2>
             <x-button :label="__('taxonomy.create')" icon="o-plus" wire:click="create" class="btn-primary min-h-11 rounded-xl" />
