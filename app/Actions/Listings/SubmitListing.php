@@ -71,7 +71,7 @@ class SubmitListing
     }
 
     /**
-     * @param array<string, mixed> $input
+     * @param  array<string, mixed>  $input
      * @return array<string, mixed>
      */
     public function details(array $input, Category $category, bool $lock = false): array
