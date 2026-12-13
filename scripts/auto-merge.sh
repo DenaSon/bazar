@@ -41,7 +41,7 @@ jq -e '
         "Audit PHP dependencies", "Audit frontend dependencies", "Code style",
         "Static analysis", "SQLite tests", "MySQL tests",
         "Install and verify headless Chromium",
-        "Redis Horizon Reverb and browser smoke", "Verify Boost MCP"
+        "Database queue and browser smoke", "Verify Boost MCP"
     ] | all(.[]; . as $name | any($v[0].steps[]; .name == $name and .conclusion == "success")))
 ' <<< "$jobs" >/dev/null || fail 'A required CI gate is missing or not successful.'
 

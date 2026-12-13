@@ -2,7 +2,7 @@
 
 Afghanistan-focused classifieds and multi-vendor marketplace. Bazar combines local classified listings with direct purchases from approved independent shops.
 
-**Current phase: MVP-03 — taxonomy and location administration (in review; prior UI device preview pending).** The imported Laravel technical foundation is not a completed product. Product implementation proceeds in approved MVP phases; Post-MVP is excluded.
+**Current phase: MVP-03 — taxonomy and location administration (merged; approved catalog data and device preview pending).** The imported Laravel technical foundation is not a completed product. Product implementation proceeds in approved MVP phases; Post-MVP is excluded.
 
 ## Product documentation
 
@@ -35,3 +35,5 @@ The development default is Dari (fa_AF), with Pashto and English UI foundations 
 - [Homepage structure and acceptance](docs/development/HOMEPAGE.md)
 
 - [Taxonomy administration](docs/development/TAXONOMY.md)
+
+Runtime simplification: database-backed queue, cache and sessions; no Horizon or Reverb. See [operations](docs/development/OPERATIONS.md).
