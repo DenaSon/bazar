@@ -1,6 +1,6 @@
 # Bazar UI foundation and mandatory development standard
 
-Status: MVP-01B; implementation in review. Applies to every later MVP phase. This is the owner-approved technical approach, not final client branding or an expansion of the commercial proposal.
+Status: MVP-01B; merged after successful PR CI. Applies to every later MVP phase. This is the owner-approved technical approach, not final client branding or an expansion of the commercial proposal.
 
 ## 1. Technology and component hierarchy
 
