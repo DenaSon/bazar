@@ -9,7 +9,7 @@ export DB_CONNECTION=sqlite DB_URL= DB_DATABASE="$scratch/post-deploy.sqlite"
 export CACHE_STORE=database SESSION_DRIVER=database QUEUE_CONNECTION=database
 export DB_CACHE_CONNECTION=sqlite DB_CACHE_LOCK_CONNECTION=sqlite DB_QUEUE_CONNECTION=sqlite SESSION_CONNECTION=sqlite
 export MAIL_MAILER=array LOG_CHANNEL=single LOG_LEVEL=warning
-export BAZAR_RUNTIME_USER="$(id -un)" BAZAR_BUILD_ASSETS=0
+export BAZAR_RUNTIME_USER="$(id -un)"
 touch "$DB_DATABASE"
 cleanup() {
     code=$?
