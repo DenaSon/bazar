@@ -15,3 +15,7 @@ Verified administrators can open /admin/taxonomy from their shared account menu.
 - Before category attributes have listing references, their option sets and required flag may be edited. MVP-04 must define reference-safe option/key changes, compatibility for existing records, listing moderation/validation and downstream queries. Reparenting, bulk import and advanced filtering are not introduced here.
 
 Acceptance: SQLite/MySQL tests for unauthorized access and role revocation, complete translations, unique keys, immutable identity, hierarchy limits, effective availability, select option validation, audit logging, and search. Chromium smoke uses a disposable verified admin fixture with explicit test-only guards, creates a record via the actual UI and checks 320/390/768/1280px in all three locale directions. Actual device and native-speaker review remain pending. No new dependency or public listing routes.
+
+## Listing foundation (MVP-04A)
+
+Listing and listing_attribute_values now have foreign keys and per-listing attribute uniqueness. Existing taxonomy access uses the explicit manage-taxonomy gate (verified admin plus admin.access and taxonomy.manage Spatie permissions). The schema alone does not validate compatible attribute/category pairs or preserve referenced select-option keys during edits; implement these transactional checks in MVP-04B before accepting any real listing writes. Do not expose public or owner write routes until then.

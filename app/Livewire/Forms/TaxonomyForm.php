@@ -55,7 +55,7 @@ class TaxonomyForm extends Form
 
     public function persist(string $section, ?int $id): void
     {
-        Gate::authorize('access-admin');
+        Gate::authorize('manage-taxonomy');
         $record = $id === null ? null : match ($section) {
             'categories' => Category::query()->findOrFail($id),
             'locations' => Location::query()->findOrFail($id),

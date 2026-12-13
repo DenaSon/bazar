@@ -6,6 +6,7 @@
 - Use Laravel 13, PHP 8.4, Livewire 4, Blade, Mary UI, Tailwind CSS 4, and MySQL 8.4. SQLite is a fast test/local option. Retain the existing Alpine integration; do not initialize a second Alpine instance.
 - Keep a modular monolith and use Laravel conventions; prefer simple database-backed mechanisms. Do not add services, packages, advanced infrastructure, or product features without a clear approved need.
 - Link changes and tests to FR/AC IDs. Enforce ownership and role authorization on the server, including Livewire actions.
+- Use Spatie Permission for named web permissions and existing role defaults (App/Enums/AccessPermission.php and DatabaseSeeder); enforce verified account, action permission and record ownership in Laravel policies. Keep admin-wide permissions separate, no blanket Gate::before admin bypass. Do not grant roles or permissions from request input.
 - Listings are contact-based; shop orders have exactly one seller and one currency. No mixed currency sums or floating-point money; verify payment server-side and idempotently; keep inventory and financial updates transactional.
 - Write failing tests first for security, access, money, inventory, order transitions and moderation. Cover failure, boundary and relevant concurrency cases.
 - Never commit secrets, client commercial terms, private proposal links, local databases, vendor dependencies or generated frontend bundles. Commit lockfiles.

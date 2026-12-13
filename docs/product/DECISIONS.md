@@ -24,3 +24,7 @@ If the selected payment service cannot support the required merchant account or 
 ## Scope decisions
 
 The MVP does not include internal chat, automatic exchange conversion, multi-seller carts, complex product variants, automated settlement, carrier integration or a native app. The Post-MVP backlog remains separate. Update this log and the affected FR/AC only after owner approval.
+
+### MVP-04A technical decisions
+
+FR-02 foundation uses integer minor-unit amounts and a three-character original currency code (nullable with no amount), fixed/negotiable price types, pending_review/published/rejected/expired/inactive statuses, moderation metadata and explicit contact visibility flags defaulting to hidden. AFN/USD remain candidates; no final currency allowlist, expiry duration, paid tariff, editing/re-review or renewal rules have been invented. Define these and transactional category/location/attribute validation in the owning slices before opening writes; base model visibility is not a paid-publication authorization or a public query. Direct contact presentation must use an explicit authorized projection, never unrestricted model serialization. Listing permissions are defined centrally in AccessPermission and checked with ownership/verification; default user and seller roles can manage their own listings, verified admins with the relevant permissions can review and manage all listings. Hard delete and admin renewal of someone else's listing are not granted. No new roles or dependencies.

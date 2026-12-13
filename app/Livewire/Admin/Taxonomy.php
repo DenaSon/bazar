@@ -40,7 +40,7 @@ class Taxonomy extends Component
 
     public function boot(): void
     {
-        Gate::authorize('access-admin');
+        Gate::authorize('manage-taxonomy');
     }
 
     public function mount(): void

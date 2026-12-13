@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AttributeType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -33,6 +34,12 @@ class CategoryAttribute extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /** @return HasMany<ListingAttributeValue, $this> */
+    public function listingValues(): HasMany
+    {
+        return $this->hasMany(ListingAttributeValue::class);
     }
 
     public function isAvailable(): bool

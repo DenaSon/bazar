@@ -37,6 +37,12 @@ class Category extends Model
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    /** @return HasMany<Listing, $this> */
+    public function listings(): HasMany
+    {
+        return $this->hasMany(Listing::class);
+    }
+
     public function isAvailable(): bool
     {
         // Fail closed on a broken hierarchy, a disabled ancestor or invalid depth.
