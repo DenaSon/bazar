@@ -1,6 +1,6 @@
 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="staged-images">
     @forelse ($images as $index => $image)
-        <div wire:key="staged-image-{{ $image->getFilename() }}-{{ $index }}" class="min-w-0 overflow-hidden rounded-xl border border-base-300 bg-base-100">
+        <div wire:key="staged-image-{{ $image->getFilename() }}" class="min-w-0 overflow-hidden rounded-xl border border-base-300 bg-base-100">
             <div class="relative aspect-square bg-base-200">
                 @if ($image instanceof \Livewire\Features\SupportFileUploads\TemporaryUploadedFile && $image->exists() && $image->isPreviewable())
                     <img src="{{ $image->temporaryUrl() }}" alt="{{ __('listing.image_number', ['number' => $index + 1]) }}" class="size-full object-contain" loading="lazy" referrerpolicy="no-referrer" />

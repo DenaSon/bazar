@@ -2,6 +2,15 @@ import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 
+// Read a fresh DOM snapshot on each attempt: Livewire may morph the gallery
+// after a click. Scroll only an unloaded image into view to trigger lazy loading.
+async function expectImageOrder(gallery, widths) {
+    await expect.poll(() => gallery.locator('img').evaluateAll(images => {
+        images.find(img => !img.complete || !img.naturalWidth)?.scrollIntoView({ block: 'center' });
+        return images.map(img => img.complete ? img.naturalWidth : 0);
+    }), { message: 'Gallery contains decoded images in the expected order' }).toEqual(widths);
+}
+
 test('verified user submits a real listing from the mobile dock', async ({ page }) => {
     const email = 'listing-' + randomUUID() + '@example.test';
     const password = 'BrowserListingPassword123!';
@@ -75,11 +84,12 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
     await add.click();
     const staged = page.getByTestId('staged-images');
     await expect(staged.locator('img')).toHaveCount(2);
+    await expectImageOrder(staged, [20, 30]);
     await staged.getByRole('button', { name: 'Move later', exact: true }).first().click();
-    await staged.locator('img').first().scrollIntoViewIfNeeded();
-    await expect.poll(() => staged.locator('img').first().evaluate(img => img.naturalWidth)).toBe(30);
+    await expectImageOrder(staged, [30, 20]);
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Browser fixture listing' })).toBeVisible();
+    await expectImageOrder(staged, [30, 20]);
     await page.getByRole('button', { name: 'Send for review', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Listing submitted' })).toBeVisible();
     await expect(page.getByText('Pending review', { exact: true })).toBeVisible();
@@ -87,11 +97,11 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
     await expect(page).toHaveURL(/\/listings\/\d+\/images$/);
     const saved = page.getByTestId('saved-images');
     await expect(saved.locator('img')).toHaveCount(2);
-    await saved.locator('img').first().scrollIntoViewIfNeeded();
-    await expect.poll(() => saved.locator('img').first().evaluate(img => img.naturalWidth)).toBe(30);
+    await expectImageOrder(saved, [30, 20]);
     await saved.getByRole('button', { name: 'Move later', exact: true }).first().click();
-    await expect.poll(() => saved.locator('img').first().evaluate(img => img.naturalWidth)).toBe(20);
+    await expectImageOrder(saved, [20, 30]);
     page.once('dialog', dialog => dialog.accept());
     await saved.getByRole('button', { name: 'Remove image', exact: true }).first().click();
     await expect(saved.locator('img')).toHaveCount(1);
+    await expectImageOrder(saved, [30]);
 });
