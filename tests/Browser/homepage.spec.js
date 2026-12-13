@@ -78,3 +78,13 @@ test('homepage respects reduced motion and marks desktop section navigation', as
     await toggle.click();
     await expect(page.locator('#home-mobile-navigation')).toBeHidden();
 });
+
+
+test('scrolling updates the homepage section navigation without requiring a hash change', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.getElementById('discover').scrollIntoView());
+    await expect(page.locator('.home-section-nav').getByRole('link', { name: 'دسته‌بندی‌ها' })).toHaveAttribute('aria-current', 'location');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator('.home-section-nav a[aria-current="location"]')).toHaveCount(0);
+});

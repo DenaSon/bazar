@@ -1,8 +1,27 @@
-<div class="space-y-4">
+<div class="mx-auto max-w-4xl space-y-6">
     <x-header :title="__('account.dashboard')" use-h1 class="!mb-4" />
-    <x-card class="border border-base-300">
-        <h2 class="text-xl font-semibold">{{ __('account.welcome', ['name' => auth()->user()->name]) }}</h2>
-        <p class="mt-2">{{ __('account.dashboard_hint') }}</p>
-        <x-button :label="__('account.profile')" :link="route('profile')" class="btn-primary mt-4" />
+    <x-card class="!rounded-[1.75rem] !bg-primary !text-primary-content !p-6 sm:!p-10">
+        <span class="mb-5 grid size-14 place-items-center rounded-2xl bg-white/15">
+            <x-icon name="o-user-circle" class="size-8" aria-hidden="true" />
+        </span>
+        <h2 class="break-words text-2xl font-extrabold leading-relaxed sm:text-3xl">{{ __('account.welcome', ['name' => auth()->user()->name]) }}</h2>
+        <p class="mt-2 leading-loose">{{ __('account.dashboard_hint') }}</p>
     </x-card>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+        <x-card id="dashboard-profile" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-6">
+            <x-icon name="o-identification" class="mb-3 size-8 text-primary" aria-hidden="true" />
+            <h2 class="text-lg font-bold">{{ __('account.personal_details') }}</h2>
+            <p dir="ltr" class="mt-2 break-all text-start text-sm text-base-content/75">{{ auth()->user()->email }}</p>
+            <x-badge :value="__('account.verified')" class="badge-success badge-soft mt-3 h-auto whitespace-normal py-1" />
+            <x-button :label="__('account.profile')" :link="route('profile')" class="btn-primary mt-5 min-h-11 w-full rounded-xl" />
+        </x-card>
+
+        <x-card id="dashboard-market" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5 sm:!p-6">
+            <x-icon name="o-home-modern" class="mb-3 size-8 text-primary" aria-hidden="true" />
+            <h2 class="text-lg font-bold">{{ __('ui.home_title') }}</h2>
+            <p class="mt-2 leading-relaxed text-base-content/75">{{ __('home.availability') }}</p>
+            <x-button :label="__('ui.back_to_home')" :link="route('home')" class="btn-outline mt-5 min-h-11 w-full rounded-xl" />
+        </x-card>
+    </div>
 </div>

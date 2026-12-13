@@ -15,7 +15,7 @@
                         <p class="max-w-xl text-base leading-loose text-base-content/75 sm:text-lg">{{ __('home.hero_description') }}</p>
                         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                             @auth
-                                <x-button :label="__('account.dashboard')" :link="route('dashboard')" class="btn-primary !h-auto min-h-12 !rounded-xl px-5 py-3 whitespace-normal" no-wire-navigate />
+                                <x-button :label="auth()->user()->hasVerifiedEmail() ? __('account.dashboard') : __('account.verify_email')" :link="auth()->user()->hasVerifiedEmail() ? route('dashboard') : route('verification.notice')" class="btn-primary !h-auto min-h-12 !rounded-xl px-5 py-3 whitespace-normal" no-wire-navigate />
                             @else
                                 <x-button :label="__('account.register')" :link="route('register')" class="btn-primary !h-auto min-h-12 !rounded-xl px-5 py-3 whitespace-normal" no-wire-navigate />
                             @endauth

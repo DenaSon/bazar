@@ -20,7 +20,7 @@ All interactive screens and workflows are full-stack Livewire slices: backend, U
 ## 2. Shared layouts and theme
 
 - `resources/views/components/layouts/base.blade.php`: one document root, locale HTML attributes, shared Mary Nav, Vite, Livewire assets, accessible skip link and a single Mary Toast host.
-- `layouts.app`: public pages; `layouts.auth`: centered Mary Card for authentication; `layouts.panel`: shared user/seller/admin panel shell, optional navigation slot. These layouts do not create auth routes, roles or product functionality. Use Livewire full-page layout selection (`#[Layout]` or the supported route/page layout API); the default namespace `layouts::app` maps to the existing public layout. Build actual role navigation with Mary Menu/Main/Drawer when routes are implemented and authorized.
+- `layouts.app`: public pages; `layouts.auth`: responsive Mary Card for authentication with a desktop-only introduction; `layouts.panel`: shared user/seller/admin panel shell, optional navigation slot. These layouts do not create auth routes, roles or product functionality. Use Livewire full-page layout selection (`#[Layout]` or the supported route/page layout API); the default namespace `layouts::app` maps to the existing public layout. Build actual role navigation with Mary Menu/Main/Drawer when routes are implemented and authorized.
 - `resources/css/app.css`: a provisional named light daisyUI theme (`bazar`). Use semantic utility classes, not hard-coded per-page colors. Final client brand can replace the centralized tokens without rewriting screens.
 
 | Token | Value | Use |
@@ -36,7 +36,7 @@ All interactive screens and workflows are full-stack Livewire slices: backend, U
 
 Content colors for semantic strong colors are white. Field/selector radius 0.5rem, box radius 0.75rem, border 1px. Prefer restrained borders and shadows, generous spacing, consistent section headers and a single clear primary action. Dark mode is not enabled; if approved later, add a corresponding named theme with contrast and persistence tests.
 
-Typography uses a local-font stack, not a remote service: Noto Sans Arabic / Noto Naskh Arabic / Tahoma / Arial for RTL, Noto Sans / system sans for English. These are fallback preferences, not bundled font files. Final self-hosted typeface and its license can be selected with brand approval; verify actual Dari/Pashto glyph coverage before release.
+MVP-02B-3 adds the self-hosted variable Vazirmatn 33.003 for RTL, with Noto Sans Arabic / Noto Naskh Arabic / Tahoma / Arial fallbacks. English retains Noto Sans / system sans. The unmodified upstream WOFF2 is pinned to commit 83629f877e8f084cc07b47030b5d3a0ff06c76ec under SIL OFL 1.1 (license in resources/fonts/OFL.txt); Vite bundles the local asset, with font-display: swap. No external font service. Verify actual Dari/Pashto glyph rendering and native-speaker copy before release. Source: https://github.com/rastikerdar/vazirmatn/tree/v33.003.
 
 ## 3. Livewire 4 usage
 
@@ -89,6 +89,7 @@ Inspect [UI-COMPONENTS.md](UI-COMPONENTS.md) for all reviewed components. Some a
 
 - All interface copy, labels, validation, empty/error states and actions use translation keys in fa_AF, ps, en. User content is unchanged. Current locale determines HTML lang and dir. Use logical start/end, ms/me, ps/pe and text-start/text-end; never assume LTR or RTL.
 - Design mobile-first, check phone/tablet/desktop, no unintended horizontal scrolling; tables may use a labelled horizontal container when necessary. Use stable dimensions for images, visible focus, native buttons/links, keyboard operability, labelled fields, visible errors, and adequate contrast. Icon-only controls require accessible names. Do not communicate status with color alone.
+- On mobile, target at least 44 CSS pixels for primary touch controls, keep input text at least 16 CSS pixels to avoid iOS focus zoom, allow long names/emails to wrap, and check guest and authenticated layouts at 320 and 390 CSS pixels in every locale. Test at tablet and desktop widths as well. Use semantic disclosure buttons with expanded state and Escape support rather than inaccessible custom menus.
 - Use the shared page shell and consistent tokens; avoid unnecessary animation, preserve focus and test navigating back. Respect reduced motion where adding custom transitions.
 - Locale changes must update the document language/direction, including after navigation; verify this with a browser test when adding the actual language selector in MVP-02.
 
