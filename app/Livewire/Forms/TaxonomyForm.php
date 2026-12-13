@@ -117,7 +117,6 @@ class TaxonomyForm extends Form
                     'categories' => new Category,
                     'locations' => new Location,
                     'attributes' => new CategoryAttribute,
-                    default => abort(404),
                 };
                 $before = $target->getRawOriginal();
                 if ($record === null) {
