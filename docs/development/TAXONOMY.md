@@ -19,3 +19,5 @@ Acceptance: SQLite/MySQL tests for unauthorized access and role revocation, comp
 ## Listing foundation (MVP-04A)
 
 Listing and listing_attribute_values now have foreign keys and per-listing attribute uniqueness. Existing taxonomy access uses the explicit manage-taxonomy gate (verified admin plus admin.access and taxonomy.manage Spatie permissions). The schema alone does not validate compatible attribute/category pairs or preserve referenced select-option keys during edits; implement these transactional checks in MVP-04B before accepting any real listing writes. Do not expose public or owner write routes until then.
+
+MVP-04B serializes category attribute catalog edits with listing submission using category and attribute row locks. A select option key referenced by a listing cannot be removed; labels and order may change. New required attributes apply to subsequent submissions; existing data is not rewritten. Category/location availability and hierarchy, compatible active attributes and required values are revalidated inside the submission transaction.
