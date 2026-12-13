@@ -9,6 +9,7 @@
     @if (filled($description))
         <meta name="description" content="{{ $description }}">
     @endif
+    <link rel="icon" type="image/svg+xml" href="{{ asset('bazar-mark.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -17,24 +18,20 @@
         {{ __('ui.skip_to_content') }}
     </a>
 
-    <header>
-        <x-nav>
-            <x-slot:brand>
-                <a href="{{ url('/') }}" wire:navigate class="inline-flex items-center gap-2 text-xl font-extrabold text-primary">
-                    <span class="grid size-8 shrink-0 place-items-center rounded-xl bg-primary text-primary-content"><x-icon name="o-squares-2x2" class="size-5" aria-hidden="true" /></span>
+    <header class="bazar-header">
+        <x-nav class="bazar-nav">
+            <x-slot:brand class="min-w-0">
+                <a href="{{ url('/') }}" wire:navigate class="inline-flex shrink-0 items-center gap-1.5 text-lg font-extrabold text-primary sm:gap-2 sm:text-xl">
+                    <img src="{{ asset('bazar-mark.svg') }}" alt="" width="32" height="32" class="size-8 shrink-0 rounded-xl">
                     {{ __('ui.home_title') }}
                 </a>
             </x-slot:brand>
-            <x-slot:actions class="!gap-2 min-w-0 flex-wrap justify-end">
+            <x-slot:actions class="!gap-1.5 min-w-0 justify-end sm:!gap-3">
                 <livewire:locale-switcher />
                 @auth
-                    <x-button :label="__('account.profile')" :link="route('profile')" class="btn-ghost btn-sm" />
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <x-button type="submit" :label="__('account.logout')" class="btn-ghost btn-sm" />
-                    </form>
+                    @include('components.layouts.account-navigation')
                 @else
-                    <x-button :label="__('account.login')" :link="route('login')" class="btn-primary btn-sm" />
+                    <x-button :label="__('account.login')" :link="route('login')" class="btn-primary !min-h-11 !rounded-xl px-3" />
                 @endauth
             </x-slot:actions>
         </x-nav>

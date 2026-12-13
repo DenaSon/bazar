@@ -1,6 +1,6 @@
 # Public homepage
 
-MVP-02B is split into two independently reviewed stages.
+MVP-02B is split into three independently reviewed stages.
 
 ## Stage 1 — structure and behavior
 
@@ -28,3 +28,9 @@ After stage 1 review, refine visual hierarchy, typography, spacing, contrast, re
 The existing structure and localized copy are preserved. The hero uses a responsive two-column layout and contrasting Bento pathway tiles; semantic theme colors, larger type, restrained shadows and consistent rounded surfaces carry through the remaining sections. The shared Mary navigation receives a compact provisional brand mark and locale selector. Alpine provides sticky section navigation, hash-based active state with aria-current, outside-click dismissal and existing Escape/focus behavior. CSS limits transitions and respects reduced-motion preferences. No external media or font packages, new dependencies, fabricated data or backend changes. The brand mark is provisional, not approved client branding.
 
 Browser checks extend the existing navigation and locale tests with active link state, narrow-width layouts in each locale, and reduced-motion behavior. Automated rendering/layout assertions do not substitute for an actual visual review; review the page in a real browser before final design acceptance.
+
+## Stage 3 — mobile-first shared UI integration
+
+The owner approved an extra integration pass before the taxonomy phase. Shared header: compact account disclosure (real verified-dashboard or verification link, profile, POST logout), local SVG brand mark/favicon and a targeted locale-change loading state. Authentication screens share the visual language of the homepage without hiding form controls on mobile; dashboard and profile show real account data, no placeholders for unfinished business features. Mobile inputs use 16px text and principal touch controls target 44px. The homepage adds scroll-based active section tracking and an overlay mobile section menu to prevent layout shifts. Copy is shortened in all three languages while explicitly describing unavailable services. The local variable font and its license are documented in UI-GUIDELINES.md.
+
+Browser acceptance covers guest pages, real registration/sign-in/sign-out, unverified and verified account navigation, persisted language switching, long account names, the local font loading, 320/390/768/1280px widths and scroll active state. Test-only signed email verification uses the isolated browser test database; it does not prove live email delivery. Device-level review (especially iOS Safari, keyboard, text wrapping and Pashto glyphs) and production email configuration remain pending. No new Composer/npm dependencies, no production data migrations and no change to identity policies.

@@ -18,6 +18,8 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      pint_failed: ${{ steps.pint.outputs.failed }}
     services:
       mysql:
         image: mysql:8.4
@@ -80,7 +82,14 @@ jobs:
       - name: Audit frontend dependencies
         run: npm audit --audit-level=high
       - name: Code style
-        run: vendor/bin/pint --test
+        id: pint
+        run: |
+          if vendor/bin/pint --test; then
+            echo 'failed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'failed=true' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
       - name: Static analysis
         run: vendor/bin/phpstan analyse --no-progress
       - name: SQLite tests
@@ -120,3 +129,67 @@ jobs:
         run: bash scripts/check-services.sh
       - name: Verify Boost MCP
         run: bash scripts/check-boost.sh
+
+  auto-format:
+    # Only repair a failed Pint check on a trusted same-repository PR branch.
+    needs: verify
+    if: >-
+      ${{ failure() && needs.verify.result == 'failure' &&
+          needs.verify.outputs.pint_failed == 'true' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.head.ref != 'master' &&
+          github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, dom, curl, fileinfo, intl, bcmath, pdo_mysql, pdo_sqlite, zip, gd, exif, pcntl, posix, redis
+          tools: composer:v2
+          coverage: none
+      - name: Install locked formatter
+        run: composer install --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins
+      - name: Apply and verify Pint
+        run: |
+          vendor/bin/pint
+          vendor/bin/pint --test
+          git add -u -- '*.php'
+          if ! git diff --quiet; then
+            echo "::error::Formatter modified files outside the tracked PHP scope."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "::error::Pint reported a failure but no tracked PHP fixes were produced."
+            exit 1
+          fi
+          git diff --cached --stat
+      - name: Commit fixes and dispatch full verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ -z "$PR_BRANCH" || "$PR_BRANCH" == master ]]; then
+            echo "::error::Refusing to format the default branch."
+            exit 1
+          fi
+          git check-ref-format "refs/heads/$PR_BRANCH"
+          gh auth setup-git
+          remote_head="$(git ls-remote origin "refs/heads/$PR_BRANCH" | cut -f1)"
+          if [[ "$remote_head" != "$EXPECTED_HEAD" || "$(git rev-parse HEAD)" != "$EXPECTED_HEAD" ]]; then
+            echo "::notice::PR branch has moved; the new revision must be checked instead."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'style: apply Laravel Pint automatically'
+          git push origin "HEAD:refs/heads/$PR_BRANCH"
+          # GITHUB_TOKEN pushes alone do not guarantee a fresh verification run.
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$PR_BRANCH"

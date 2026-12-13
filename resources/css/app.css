@@ -50,9 +50,17 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/Vazirmatn-variable.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 @layer base {
     html[dir='rtl'] {
-        font-family: 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+        font-family: 'Vazirmatn', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
     }
 
     [x-cloak] {
@@ -127,5 +135,70 @@
         transition-duration: 0s !important;
         animation-duration: 0s !important;
         scroll-behavior: auto !important;
+    }
+}
+
+
+/* Shared mobile and account surface refinements. */
+@layer components {
+    .bazar-header .bazar-nav > div {
+        padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+    }
+
+    .bazar-header {
+        position: relative;
+        z-index: 30;
+    }
+
+    .account-surface {
+        box-shadow: 0 12px 36px -28px color-mix(in srgb, var(--color-base-content) 45%, transparent);
+    }
+
+    .bazar-account input:not([type='checkbox']):not([type='radio']),
+    .bazar-account textarea,
+    .bazar-account select,
+    .bazar-header select {
+        font-size: 1rem;
+    }
+
+    .bazar-account .input,
+    .bazar-account .select {
+        min-height: 2.75rem;
+    }
+
+    .bazar-account .btn {
+        min-height: 2.75rem;
+        height: auto;
+        white-space: normal;
+    }
+
+    .bazar-header :is(a, button, select):focus-visible,
+    .bazar-account :is(a, button, input, select):focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    [dir='rtl'] .bazar-account h1 {
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 639px) {
+    .bazar-home {
+        --home-hero-mobile-spacing: 1.25rem;
+    }
+
+    .bazar-home .home-hero {
+        padding: var(--home-hero-mobile-spacing) !important;
+    }
+
+    .bazar-home .home-display {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+        line-height: 1.45;
+    }
+
+    .home-section-nav a,
+    .home-section-nav button {
+        min-height: 2.75rem;
     }
 }

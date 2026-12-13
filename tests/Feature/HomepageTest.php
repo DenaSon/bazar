@@ -58,3 +58,15 @@ test('authenticated homepage links use the real account routes', function () {
         ->assertSee('action="'.route('logout').'"', false)
         ->assertDontSee('href="'.route('register').'"', false);
 });
+
+test('unverified account navigation directs the visitor to email verification instead of the dashboard', function () {
+    $user = User::factory()->unverified()->create(['locale' => 'en']);
+
+    $this->actingAs($user)
+        ->get(route('home'))
+        ->assertOk()
+        ->assertSee('href="'.route('verification.notice').'"', false)
+        ->assertSee('href="'.route('profile').'"', false)
+        ->assertSee('action="'.route('logout').'"', false)
+        ->assertDontSee('href="'.route('dashboard').'"', false);
+});
