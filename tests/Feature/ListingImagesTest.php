@@ -132,6 +132,8 @@ test('pending image manager scopes mutations and maintains the cover order', fun
     $component->call('removeImage', $foreign->id)->assertStatus(404);
     $this->assertDatabaseHas('media', ['id' => $foreign->id]);
 
+    // A rejected Livewire request does not return a reusable component snapshot.
+    $component = Livewire::test(ManageListingImages::class, ['listing' => $listing->id]);
     $listing->forceFill(['status' => ListingStatus::Published])->save();
     $this->get(route('listings.images', $listing))->assertForbidden();
     $component->call('removeImage', $second->id)->assertStatus(403);
