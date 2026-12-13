@@ -175,7 +175,6 @@ test('listing translation keys match across all supported locales', function () 
     }
 });
 
-
 test('wizard returns to selection when the selected taxonomy becomes unavailable', function () {
     $fixture = submissionFixture();
     $this->actingAs(User::factory()->create()->assignRole(AccountRole::User->value));
