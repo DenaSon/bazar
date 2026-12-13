@@ -19,6 +19,10 @@ test('homepage navigation and FAQ work on mobile with the existing Alpine runtim
     await menu.getByRole('link', { name: 'پرسش‌های متداول' }).click();
     await expect(menu).toBeHidden();
     await expect(page).toHaveURL(/#faq$/);
+    await toggle.click();
+    await expect(menu.getByRole('link', { name: 'پرسش‌های متداول' })).toHaveAttribute('aria-current', 'location');
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
 
     const question = page.locator('#faq details').first();
     await question.locator('summary').click();
@@ -39,15 +43,38 @@ test('homepage language switching applies correct document direction and preserv
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         await expect(page.locator('html')).toHaveAttribute('dir', dir);
         await expect(page.locator('#home-hero-title')).toBeVisible();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        for (const width of [320, 390, 768, 1280]) {
+            await page.setViewportSize({ width, height: 900 });
+            await expect(page.locator('#home-hero-title')).toBeVisible();
+            expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
     }
 
-    for (const width of [320, 768, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    }
+    await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.getByRole('link', { name: 'شیوه کار' }).first()).toBeVisible();
     await page.locator('#intro').getByRole('link', { name: 'ایجاد حساب', exact: true }).click();
     await expect(page).toHaveURL(/\/register$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+
+test('homepage respects reduced motion and marks desktop section navigation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+
+    const nav = page.locator('.home-section-nav');
+    const link = nav.getByRole('link', { name: 'شیوه کار' });
+    await link.click();
+    await expect(page).toHaveURL(/#how-it-works$/);
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    expect(await link.evaluate(element => getComputedStyle(element).transitionDuration)).toBe('0s');
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const toggle = nav.getByRole('button', { name: 'بخش‌های صفحه' });
+    await toggle.click();
+    await expect(page.locator('#home-mobile-navigation')).toBeVisible();
+    await toggle.click();
+    await expect(page.locator('#home-mobile-navigation')).toBeHidden();
 });
