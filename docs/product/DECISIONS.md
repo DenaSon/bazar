@@ -5,8 +5,8 @@ The proposal is the business source of truth. Do not invent client choices. This
 | ID | Topic | Current direction / unresolved decision | Needed by |
 | --- | --- | --- | --- |
 | D-01 | Branding | Repository is Bazar; final commercial brand, visual identity and assets to be supplied/approved | MVP-01 |
-| D-02 | Localization | Dari, Pashto, English confirmed in proposal; technical defaults implemented: fa_AF, ps, en; Asia/Kabul display timezone. Full translations, ownership and preference persistence remain pending | MVP-01/02 |
-| D-03 | Auth | Phone or email/password; select one verification/recovery channel and available provider | MVP-02 |
+| D-02 | Localization | Dari, Pashto, English confirmed in proposal; technical defaults implemented: fa_AF, ps, en; Asia/Kabul display timezone. Full translations, ownership and preference persistence remain pending | MVP-01/02A |
+| D-03 | Auth | Email/password, signed email verification and password broker are implemented as the provisional development path; production email service and final account identifier require owner confirmation. Optional phone is unverified contact only. No SMS or phone-only login is implemented. | MVP-02A / release |
 | D-04 | Taxonomy and locations | Initial category/attribute catalog and Afghanistan province/city/area data to be approved | MVP-03 |
 | D-05 | Listing policy | Media limits, expiry, edit/review behavior, view-count rules, tariff and promotion duration | MVP-04/08 |
 | D-06 | Currency | AFN and USD are candidates, not fixed contract values; approve currency set, minor-unit precision and rounding | MVP-01/08 |

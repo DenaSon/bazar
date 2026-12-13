@@ -1,7 +1,43 @@
 <?php
 
+use App\Livewire\Account\Dashboard;
+use App\Livewire\Account\Profile;
+use App\Livewire\Auth\ForgotPassword;
+use App\Livewire\Auth\Login;
+use App\Livewire\Auth\Register;
+use App\Livewire\Auth\ResetPassword;
+use App\Livewire\Auth\VerifyEmail;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::view('/', 'welcome')->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::livewire('/login', Login::class)->name('login');
+    Route::livewire('/register', Register::class)->name('register');
+    Route::livewire('/forgot-password', ForgotPassword::class)->name('password.request');
+    Route::livewire('/reset-password/{token}', ResetPassword::class)->name('password.reset');
+});
+
+Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::livewire('/email/verify', VerifyEmail::class)->name('verification.notice');
+
+    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+        $request->fulfill();
+
+        return redirect()->route('dashboard');
+    })->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
+
+    Route::livewire('/profile', Profile::class)->name('profile');
+    Route::livewire('/dashboard', Dashboard::class)->middleware('verified')->name('dashboard');
+
+    Route::post('/logout', function (Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
+    })->name('logout');
 });

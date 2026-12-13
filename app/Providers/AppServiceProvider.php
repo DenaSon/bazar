@@ -2,25 +2,37 @@
 
 namespace App\Providers;
 
+use App\Actions\Auth\CreateNewUser;
+use App\Actions\Auth\ResetUserPassword;
+use App\Enums\AccountRole;
+use App\Models\User;
+use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
+use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
+use Illuminate\Session\Middleware\AuthenticateSession;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Fortify;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        // Keep auth HTTP endpoints unavailable until the product identity contract is approved.
+        // Only the explicit Bazar Livewire pages and signed verification/logout routes are exposed.
         Fortify::ignoreRoutes();
+        Fortify::createUsersUsing(CreateNewUser::class);
+        Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Gate::define('access-admin', fn (User $user): bool => $user->hasRole(AccountRole::Admin->value));
+        Gate::define('access-seller', fn (User $user): bool => $user->hasRole(AccountRole::Seller->value));
+
+        Livewire::addPersistentMiddleware([
+            RedirectIfAuthenticated::class,
+            EnsureEmailIsVerified::class,
+            AuthenticateSession::class,
+        ]);
     }
 }
