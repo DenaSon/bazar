@@ -8,7 +8,8 @@ The latest proposal states a five-week overall estimate but still contains an ol
 | --- | --- | --- | --- | --- |
 | MVP-00 | Week 1 | Align product docs, agent rules, scope and roadmap | No previous product requirements in active docs; approved scope traceable | Merged (documentation) |
 | MVP-01 | Week 1 | Bazar technical foundation and identity, language direction, locale/timezone decisions, base UI, dependency review, CI | Bazar config and tooling consistent; exact revision green; no unapproved integrations | Merged; CI green |
-| MVP-01B | Week 1 | Shared UI design system, layouts, Livewire/Mary/daisyUI conventions and tests | Mandatory UI guidelines, theme/layouts, synced agent rules, mobile and locale tests, exact revision CI green | In review |
+| MVP-01B | Week 1 | Shared UI design system, layouts, Livewire/Mary/daisyUI conventions and tests | Mandatory UI guidelines, theme/layouts, synced agent rules, mobile and locale tests, exact revision CI green | Merged; PR CI green |
+| MVP-01C | Week 1 | CI performance and standards | Locked installs, faster readiness/headless setup, all existing gates retained, exact revision CI green and timing comparison | In review |
 | MVP-02 | Week 1 | Accounts, roles, profile, auth and language preference (FR-01, FR-11 partial) | Auth and access tests; role isolation; locale persistence | Pending |
 | MVP-03 | Week 2 | Categories, attributes, locations and admin shell (FR-03, FR-13 partial) | Admin CRUD/validation and hierarchy tests | Pending |
 | MVP-04 | Week 2 | Listing lifecycle, media, moderation and counts (FR-02) | Owner/admin policies; state/media/publication tests | Pending |
@@ -21,7 +22,7 @@ The latest proposal states a five-week overall estimate but still contains an ol
 ## Gates and sequencing
 
 - Before payment implementation, resolve gateway/merchant access, supported currencies, monetary units and settlement/commission rules. Provider-independent tests do not constitute live integration.
-- Each approved product feature is a full-stack Livewire 4 / Mary UI / daisyUI vertical slice; follow [UI-GUIDELINES.md](../development/UI-GUIDELINES.md). Complete MVP-01B before MVP-02.
+- Each approved product feature is a full-stack Livewire 4 / Mary UI / daisyUI vertical slice; follow [UI-GUIDELINES.md](../development/UI-GUIDELINES.md). Complete MVP-01B and MVP-01C before MVP-02.
 - Establish roles, localization and money primitives early; do not build unrelated generic frameworks.
 - For each phase: select FR/AC, create a short-lived branch, add tests, implement the smallest complete flow, review diff, run CI, and merge only after approval and verified green checks.
 - Track phase status here when actually verified. A draft/open PR is not a completed phase. No Post-MVP implementation in this roadmap.

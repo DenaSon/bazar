@@ -27,9 +27,20 @@ Use tests/Unit for pure logic and tests/Feature for HTTP, Livewire, integration 
 - php artisan test (SQLite and MySQL)
 - vendor/bin/pint --test
 - vendor/bin/phpstan analyse --no-progress
-- Chromium installation and isolated service smoke (`bash scripts/check-services.sh` with explicit opt-in and disposable Redis)
+- Headless Chromium installation, real browser launch and isolated service smoke (`bash scripts/check-services.sh` with explicit opt-in and disposable Redis)
 - bash scripts/check-boost.sh
 - composer audit --locked
 - npm audit --audit-level=high
 
 Never suppress a failure or change acceptance criteria merely to make CI pass.
+
+## CI performance standard (MVP-01C)
+
+- Keep the workflow/job identity (Bazar CI / verify), all required checks, read-only repository permissions and cancellation of superseded runs. Run on PRs to master, pushes to master and manual dispatch; do not skip a required check based on changed paths.
+- Install from both lockfiles on every run. Cache Composer package download archives by OS, architecture, PHP version and composer.lock; keep the existing setup-node npm download cache. Never cache .env, credentials, database data, vendor or node_modules as a substitute for installation. Cold runs must work without caches.
+- Keep disposable MySQL 8.4 and Redis 7.4 services. Use short readiness polling with bounded retries; MySQL probes TCP rather than the temporary initialization socket. Do not replace readiness with arbitrary sleeps or skip actual database tests.
+- Use Playwright's version-matched Chromium headless shell (the current configuration has no headed channel). First try existing runner libraries and launch a real browser. If installation/launch fails, install system dependencies and repeat the launch. The complete Playwright suite and Redis/Horizon/Reverb smoke still run and must pass. If headed browsers, recording requirements or other engines are added, revisit the installation policy.
+- Run both dependency audits before slower checks; no advisory exclusions or continue-on-error. Build and verify the actual assets, test on SQLite and MySQL, run Pint, Larastan, Boost MCP and browser tests as before.
+- Measure elapsed step times from GitHub Actions job logs, separately noting queue time and cache state. The successful pre-optimization reference is [49093045671](https://github.com/DenaSon/bazar/actions/runs/49093045671): approximately 43 s Chromium setup, 28 s container startup, 11 s dependency setup/build, 2 s combined PHP test suites and 8 s service/browser smoke. Treat the first new execution as validation, not a guaranteed speedup. Evaluate repeated warm/cold runs before adding parallel jobs. At the current suite size the extra runner setup cost outweighs splitting the two short database suites; reconsider as tests grow.
+
+Official references: https://playwright.dev/docs/browsers#chromium-headless-shell and https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching.

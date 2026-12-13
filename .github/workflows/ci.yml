@@ -29,19 +29,19 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h localhost"
-          --health-interval=10s
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --protocol=tcp"
+          --health-interval=2s
           --health-timeout=5s
-          --health-retries=12
+          --health-retries=60
       redis:
         image: redis:7.4-alpine
         ports:
           - 6379:6379
         options: >-
           --health-cmd="redis-cli ping"
-          --health-interval=5s
+          --health-interval=2s
           --health-timeout=3s
-          --health-retries=12
+          --health-retries=30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -56,6 +56,16 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Locate Composer download cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - name: Cache Composer package downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-files-${{ runner.os }}-${{ runner.arch }}-php84-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-${{ runner.arch }}-php84-
       - name: Validate development setup
         run: |
           for script in scripts/setup-dev.sh .devcontainer/setup.sh scripts/check-services.sh scripts/check-boost.sh; do bash -n "$script"; done
@@ -65,6 +75,10 @@ jobs:
         run: |
           composer validate --strict
           bash scripts/setup-dev.sh
+      - name: Audit PHP dependencies
+        run: composer audit --locked --no-interaction
+      - name: Audit frontend dependencies
+        run: npm audit --audit-level=high
       - name: Code style
         run: vendor/bin/pint --test
       - name: Static analysis
@@ -87,8 +101,17 @@ jobs:
           DB_URL: ''
           BAZAR_EXPECT_DB_DRIVER: mysql
         run: php artisan test
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install and verify headless Chromium
+        run: |
+          # The configured browser tests use the default headless shell, not headed Chrome.
+          # Reuse the runner's system libraries when possible; install missing dependencies on failure.
+          probe='import { chromium } from "@playwright/test"; const browser = await chromium.launch(); await browser.close();'
+          if npx playwright install --only-shell chromium && node --input-type=module -e "$probe"; then
+            echo "Headless Chromium is ready using the runner's system libraries."
+          else
+            npx playwright install --with-deps --only-shell chromium
+            node --input-type=module -e "$probe"
+          fi
       - name: Redis Horizon Reverb and browser smoke
         env:
           BAZAR_SERVICE_SMOKE: '1'
@@ -97,7 +120,3 @@ jobs:
         run: bash scripts/check-services.sh
       - name: Verify Boost MCP
         run: bash scripts/check-boost.sh
-      - name: Audit PHP dependencies
-        run: composer audit --locked --no-interaction
-      - name: Audit frontend dependencies
-        run: npm audit --audit-level=high
