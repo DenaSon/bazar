@@ -1,4 +1,4 @@
-@props(['title' => null])
+@props(['title' => null, 'description' => null])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ config('app.supported_locales.'.app()->getLocale().'.direction', 'ltr') }}" data-theme="bazar">
@@ -6,6 +6,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ?? config('app.name') }}</title>
+    @if (filled($description))
+        <meta name="description" content="{{ $description }}">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -21,7 +24,7 @@
                     {{ __('ui.home_title') }}
                 </a>
             </x-slot:brand>
-            <x-slot:actions class="!gap-2 flex-wrap justify-end">
+            <x-slot:actions class="!gap-2 min-w-0 flex-wrap justify-end">
                 <livewire:locale-switcher />
                 @auth
                     <x-button :label="__('account.profile')" :link="route('profile')" class="btn-ghost btn-sm" />

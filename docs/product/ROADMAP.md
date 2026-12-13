@@ -11,8 +11,9 @@ The latest proposal states a five-week overall estimate but still contains an ol
 | MVP-01B | Week 1 | Shared UI design system, layouts, Livewire/Mary/daisyUI conventions and tests | Mandatory UI guidelines, theme/layouts, synced agent rules, mobile and locale tests, exact revision CI green | Merged; PR CI green |
 | MVP-01C | Week 1 | CI performance and standards | Locked installs, faster readiness/headless setup, all existing gates retained, exact revision CI green and timing comparison | Merged; PR #4 CI green |
 | MVP-02A | Week 1 | Account registration, login/logout, recovery, profile, role foundations and language preference (FR-01, FR-11 partial) | Auth/access tests; role isolation; locale persistence; approved recovery channel for release | Merged; PR #5 CI green; production email decision pending |
-| MVP-02A-L10N | Week 1 | Spatie Translatable foundation for managed multilingual content (FR-11 partial) | Locked package, deterministic fallback, JSON persistence and search tests on SQLite/MySQL; CI green | In review |
-| MVP-02B | Week 1 | Public homepage and shared navigation, search/location/category presentation, listing and store sections, footer, responsive layout and initial SEO (FR-04 partial) | Responsive localized shell; no fake listings or dead controls; integrate real data in subsequent phases | Pending |
+| MVP-02A-L10N | Week 1 | Spatie Translatable foundation for managed multilingual content (FR-11 partial) | Locked package, deterministic fallback, JSON persistence and search tests on SQLite/MySQL; CI green | Merged; PR #6 CI green |
+| MVP-02B-1 | Week 1 | Public homepage foundation: section navigation, professional product introduction, category/location presentation, listing/store sections, seller introduction, FAQ, footer, account links, three languages and initial SEO (FR-04/11 partial) | Responsive localized shell; functional links and Alpine navigation; no fake listings or dead controls; browser and feature tests | In review |
+| MVP-02B-2 | Week 1 | Homepage visual polish: typography, spacing, hierarchy, responsive refinement and restrained motion | Owner-approved visual review on phone/tablet/desktop, three languages, accessibility and full CI green | Pending |
 | MVP-03 | Week 2 | Categories, attributes, locations and admin shell (FR-03, FR-13 partial) | Admin CRUD/validation and hierarchy tests | Pending |
 | MVP-04 | Week 2 | Listing lifecycle, media, moderation and counts (FR-02) | Owner/admin policies; state/media/publication tests | Pending |
 | MVP-05 | Week 2 | Public listing browse, search, favorites, contact, reports/support (FR-04/05) | Published-only visibility; filter/ownership/report tests | Pending |
@@ -24,7 +25,7 @@ The latest proposal states a five-week overall estimate but still contains an ol
 ## Gates and sequencing
 
 - Before payment implementation, resolve gateway/merchant access, supported currencies, monetary units and settlement/commission rules. Provider-independent tests do not constitute live integration.
-- Each approved product feature is a full-stack Livewire 4 / Mary UI / daisyUI vertical slice; follow [UI-GUIDELINES.md](../development/UI-GUIDELINES.md). Complete MVP-01B and MVP-01C before MVP-02A. Complete the approved identity slice before MVP-02B; implement real catalog/location/listing data in their owning phases.
+- Each approved product feature is a full-stack Livewire 4 / Mary UI / daisyUI vertical slice; follow [UI-GUIDELINES.md](../development/UI-GUIDELINES.md). Complete MVP-01B and MVP-01C before MVP-02A. Complete the approved identity slice before MVP-02B-1, and verify its structure before MVP-02B-2; implement real catalog/location/listing data in their owning phases.
 - Establish roles, localization and money primitives early; do not build unrelated generic frameworks.
 - For each phase: select FR/AC, create a short-lived branch, add tests, implement the smallest complete flow, review diff, run CI, and merge only after approval and verified green checks.
 - Track phase status here when actually verified. A draft/open PR is not a completed phase. No Post-MVP implementation in this roadmap.
