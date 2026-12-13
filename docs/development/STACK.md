@@ -31,3 +31,7 @@ See [ENVIRONMENT.md](ENVIRONMENT.md) for the development MySQL service and local
 ## Bazar adaptation
 
 MVP-01 aligns project identity, technical configuration, locale and Kabul display timezone with scripts and tests. Existing dependency versions are preserved. Full translations and saved language preferences remain later product work. Product scope and non-functional requirements are in [ARCHITECTURE.md](../product/ARCHITECTURE.md); no optional package is permission to implement Post-MVP features.
+
+## UI standard (MVP-01B)
+
+All interactive product pages use Livewire 4; Mary UI first, daisyUI 5 for tokens and missing primitives, Tailwind CSS for layout. Shared layouts and provisional theme are defined in the repository. See the mandatory [UI-GUIDELINES.md](UI-GUIDELINES.md) and [UI-COMPONENTS.md](UI-COMPONENTS.md). No additional dependency is required for this foundation.

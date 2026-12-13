@@ -6,6 +6,8 @@ Source: proposal v2.0, section 5. Implementation guidance below translates the r
 
 Modular monolith: public site, user panel, seller panel and administrator panel share one Laravel application and MySQL database. Use Laravel 13, PHP 8.4, Livewire 4, Blade kits, Mary UI and Tailwind CSS. Prefer standard Eloquent, policies, form validation, actions/services where justified and database transactions. Do not introduce microservices, separate SPA, dedicated search clusters or additional infrastructure unless explicitly approved.
 
+All interactive MVP screens use Livewire 4, Mary UI first, daisyUI 5 for theme/complementary primitives, and Tailwind CSS 4 for responsive composition. Deliver backend, UI and tests together; share the app/auth/panel shells and follow the mandatory [UI development standard](../development/UI-GUIDELINES.md).
+
 Logical modules: Identity, Taxonomy/Locations, Classifieds, Marketplace/Catalog, Orders, Payments/Finance, Administration/Support. These are boundaries, not instructions to create a custom package framework.
 
 ## Non-functional requirements

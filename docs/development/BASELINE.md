@@ -6,7 +6,8 @@ The project imported a Laravel foundation from a different repository. Its exist
 | --- | --- |
 | Locked Laravel and frontend dependencies | composer.lock, package-lock.json; verify install in Bazar |
 | Stack and package integration | StackTest and package foundation tests; rerun in Bazar |
-| App identity and defaults | MVP-01: Bazar identity, fa_AF/ps/en locale foundation, Kabul display timezone and associated tests; CI pending |
+| App identity and defaults | MVP-01: Bazar identity, fa_AF/ps/en locale foundation, Kabul display timezone and associated tests; MVP-01 merged, master CI [49091891786](https://github.com/DenaSon/bazar/actions/runs/49091891786) successful |
+| Shared UI foundation | MVP-01B: theme, app/auth/panel layouts, component inventory, agent rules, UI/browser tests; exact revision CI pending |
 | MySQL development | compose.dev.yaml; disposable MySQL CI service |
 | TDD and agent instructions | WORKFLOW.md, AGENTS.md, CLAUDE.md, tests/Pest.php |
 | CI and dependency audits | .github/workflows/ci.yml; exact Bazar commit run required |
