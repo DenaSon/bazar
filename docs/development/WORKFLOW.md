@@ -28,6 +28,7 @@ Use tests/Unit for pure logic and tests/Feature for HTTP, Livewire, integration 
 - vendor/bin/pint --test
 - vendor/bin/phpstan analyse --no-progress
 - Headless Chromium installation, real browser launch and isolated service smoke (`bash scripts/check-services.sh` with explicit opt-in and an isolated temporary SQLite database)
+- Production startup smoke: run the post-deploy hook twice on an isolated temporary database and verify the resulting caches, roles, migrations, static assets and permissions.
 - bash scripts/check-boost.sh
 - composer audit --locked
 - npm audit --audit-level=high

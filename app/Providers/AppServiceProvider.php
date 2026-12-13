@@ -6,12 +6,12 @@ use App\Actions\Auth\CreateNewUser;
 use App\Actions\Auth\ResetUserPassword;
 use App\Enums\AccountRole;
 use App\Models\User;
+use App\Support\ProductionUrls;
 use Illuminate\Auth\Middleware\Authorize;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Fortify;
 use Livewire\Livewire;
@@ -29,9 +29,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        if ($this->app->isProduction()) {
-            URL::forceHttps();
-        }
+        ProductionUrls::configure();
 
         Gate::define('access-admin', fn (User $user): bool => $user->hasVerifiedEmail() && $user->hasRole(AccountRole::Admin->value));
         Gate::define('access-seller', fn (User $user): bool => $user->hasRole(AccountRole::Seller->value));
