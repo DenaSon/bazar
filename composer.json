@@ -1,10 +1,10 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "denason/racer",
+    "name": "denason/bazar",
     "type": "project",
-    "description": "Racer application — technical foundation",
+    "description": "Bazar application — technical foundation",
     "keywords": [
-        "racer",
+        "bazar",
         "laravel",
         "livewire"
     ],

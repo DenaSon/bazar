@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 
 test('RTL layout, Mary UI, Livewire, Alpine and Reverb/Echo work in Chromium', async ({ page }) => {
-    await page.goto('/__racer_browser_probe');
+    await page.goto('/__bazar_browser_probe');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'fa');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fa-AF');
 
     const button = page.getByRole('button', { name: 'Increment' });
     await expect(button).toHaveClass(/btn/);
@@ -21,7 +21,7 @@ test('RTL layout, Mary UI, Livewire, Alpine and Reverb/Echo work in Chromium', a
     await page.evaluate(() => {
         window.foundationSubscribed = false;
         window.foundationReceived = null;
-        window.Echo.channel('racer-foundation-probe')
+        window.Echo.channel('bazar-foundation-probe')
             .listen('.foundation.probe', (event) => { window.foundationReceived = event.message; })
             .subscribed(() => { window.foundationSubscribed = true; });
     });

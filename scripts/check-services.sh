@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ "${RACER_SERVICE_SMOKE:-}" != 1 ]]; then
+if [[ "${BAZAR_SERVICE_SMOKE:-}" != 1 ]]; then
     echo "Explicit opt-in required; use only a disposable loopback Redis instance." >&2
     exit 1
 fi
@@ -11,11 +11,11 @@ test -d node_modules
 export APP_ENV=testing APP_DEBUG=false APP_URL=http://127.0.0.1:8765
 export DB_CONNECTION=sqlite DB_URL=
 export REDIS_CLIENT=phpredis REDIS_HOST=127.0.0.1 REDIS_URL= REDIS_DB=0 REDIS_CACHE_DB=1 REDIS_QUEUE_DB=2 REDIS_HORIZON_DB=3 REDIS_QUEUE_CONNECTION=queue
-export RACER_PROBE_ID="$(php -r 'echo bin2hex(random_bytes(8));')"
-export REDIS_PREFIX="racer_smoke_$RACER_PROBE_ID:"
-export HORIZON_PREFIX="racer_smoke_horizon_$RACER_PROBE_ID:"
+export BAZAR_PROBE_ID="$(php -r 'echo bin2hex(random_bytes(8));')"
+export REDIS_PREFIX="bazar_smoke_$BAZAR_PROBE_ID:"
+export HORIZON_PREFIX="bazar_smoke_horizon_$BAZAR_PROBE_ID:"
 export CACHE_STORE=database SESSION_DRIVER=database QUEUE_CONNECTION=redis
-export REVERB_APP_ID="racer-probe-$RACER_PROBE_ID"
+export REVERB_APP_ID="bazar-probe-$BAZAR_PROBE_ID"
 export REVERB_APP_KEY="$(php -r 'echo bin2hex(random_bytes(16));')"
 export REVERB_APP_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
 export REVERB_HOST=127.0.0.1 REVERB_PORT=8766 REVERB_SCHEME=http
@@ -51,11 +51,11 @@ php -S 127.0.0.1:8765 -t public tests/Browser/router.php >"$scratch/app.log" 2>&
 app_pid=$!
 for i in $(seq 1 30); do
     kill -0 "$reverb_pid" "$app_pid"
-    if curl --silent --fail http://127.0.0.1:8765/__racer_browser_probe >/dev/null && curl --silent http://127.0.0.1:8766/ >/dev/null; then
+    if curl --silent --fail http://127.0.0.1:8765/__bazar_browser_probe >/dev/null && curl --silent http://127.0.0.1:8766/ >/dev/null; then
         break
     fi
     sleep 1
 done
-curl --silent --fail http://127.0.0.1:8765/__racer_browser_probe >/dev/null
+curl --silent --fail http://127.0.0.1:8765/__bazar_browser_probe >/dev/null
 npm run test:browser
 VITE_REVERB_ENABLED=false VITE_REVERB_APP_KEY= npm run build

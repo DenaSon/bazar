@@ -27,7 +27,7 @@ Logical modules: Identity, Taxonomy/Locations, Classifieds, Marketplace/Catalog,
 - One shop and one currency per order. Snapshot commercial amounts and verify gateway callbacks against the expected order/service purchase. Prevent duplicate processing.
 - Inventory adjustments and financial records require transactional updates and replay/concurrency tests. Audit logs are not the financial ledger.
 - Admin controls moderation and seller approval; public access must never bypass those gates.
-- UTC for persisted timestamps; Afghanistan display timezone and locale codes are to be aligned in MVP-01 after decisions.
+- UTC for persisted timestamps; Asia/Kabul is the MVP-01 display timezone; the technical locale codes are fa_AF, ps and en. The final translations and product-level language preference behavior are verified in later phases.
 - Use the existing locked stack and database-backed search/queue/cache where sufficient. Redis/Horizon/Reverb may remain technical optional components; they are not MVP feature requirements. No product chat channels.
 
 See [development stack](../development/STACK.md), [workflow](../development/WORKFLOW.md) and [decisions](DECISIONS.md).

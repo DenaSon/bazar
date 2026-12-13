@@ -18,7 +18,7 @@ test('the livewire and mary component stack renders and updates', function () {
 });
 
 test('the configured test database supports persistence', function () {
-    $expectedDriver = getenv('RACER_EXPECT_DB_DRIVER') ?: 'sqlite';
+    $expectedDriver = getenv('BAZAR_EXPECT_DB_DRIVER') ?: 'sqlite';
 
     expect(DB::connection()->getDriverName())->toBe($expectedDriver);
 

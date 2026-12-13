@@ -2,7 +2,7 @@
 
 Laravel 13, PHP 8.4, Livewire 4, Mary UI 2, Tailwind CSS 4, daisyUI 5, Vite, Node 24, Pest 4, Larastan, Pint and Laravel Boost.
 
-Alpine is provided by Livewire; do not add a separate Alpine script. The inherited RTL layout is a technical starting point, not an approved product design. Target UI is Dari, Pashto and English; Blade kits and Mary UI are the proposed UI approach.
+Alpine is provided by Livewire; do not add a separate Alpine script. The shared Blade layout supports RTL/LTR based on the current locale. The initial Dari, Pashto and English welcome shell is a technical starting point, not an approved product design.
 
 ## Local and CI databases
 
@@ -24,10 +24,10 @@ Run Codex from the trusted repository root with PHP 8.4+, Composer dependencies 
 
 ## Continuous integration
 
-The inherited CI workflow runs on pushes and pull requests targeting master, with read-only repository permissions. It installs the committed lockfiles, builds assets, checks code style and static analysis, tests both databases and audits dependencies. Production deployment is a later release task. Branch protection and required status checks are repository settings, not enabled by this workflow alone.
+Bazar CI runs on pushes and pull requests targeting master, with read-only repository permissions. It installs the committed lockfiles, builds assets, checks code style and static analysis, tests both databases and audits dependencies. Production deployment is a later release task. Branch protection and required status checks are repository settings, not enabled by this workflow alone.
 
 See [ENVIRONMENT.md](ENVIRONMENT.md) for the development MySQL service and localization defaults; [WORKFLOW.md](WORKFLOW.md) for TDD, reviews and branch protection; and [BASELINE.md](BASELINE.md) for verification status and remaining gates.
 
 ## Bazar adaptation
 
-The imported technical configuration still uses previous project identifiers and Persian/Tehran defaults. Align them together with scripts, CI and tests in MVP-01. Product scope and non-functional requirements are in [ARCHITECTURE.md](../product/ARCHITECTURE.md); no optional package is permission to implement Post-MVP features.
+MVP-01 aligns project identity, technical configuration, locale and Kabul display timezone with scripts and tests. Existing dependency versions are preserved. Full translations and saved language preferences remain later product work. Product scope and non-functional requirements are in [ARCHITECTURE.md](../product/ARCHITECTURE.md); no optional package is permission to implement Post-MVP features.

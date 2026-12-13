@@ -10,11 +10,11 @@ require __DIR__.'/../../vendor/autoload.php';
 $app = require __DIR__.'/../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 
-if (! $app->environment('testing') || getenv('RACER_SERVICE_SMOKE') !== '1' || config('database.redis.queue.host') !== '127.0.0.1') {
+if (! $app->environment('testing') || getenv('BAZAR_SERVICE_SMOKE') !== '1' || config('database.redis.queue.host') !== '127.0.0.1') {
     throw new RuntimeException('Run only in the isolated loopback smoke environment.');
 }
 
-$key = 'foundation-probe:'.getenv('RACER_PROBE_ID');
+$key = 'foundation-probe:'.getenv('BAZAR_PROBE_ID');
 
 if (($argv[1] ?? '') === 'enqueue') {
     foreach (['default', 'cache', 'queue', 'horizon-meta'] as $name) {

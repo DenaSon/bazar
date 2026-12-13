@@ -7,7 +7,7 @@ use Illuminate\Support\HtmlString;
 use Livewire\Livewire;
 use Tests\Fixtures\StackProbe;
 
-if (getenv('APP_ENV') !== 'testing' || getenv('RACER_SERVICE_SMOKE') !== '1' || ! in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+if (getenv('APP_ENV') !== 'testing' || getenv('BAZAR_SERVICE_SMOKE') !== '1' || ! in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
     http_response_code(404);
     exit;
 }
@@ -26,7 +26,7 @@ $app = require __DIR__.'/../../bootstrap/app.php';
 $app->booted(function () {
     Livewire::component('foundation-probe', StackProbe::class);
 
-    Route::middleware('web')->get('/__racer_browser_probe', function () {
+    Route::middleware('web')->get('/__bazar_browser_probe', function () {
         $slot = Blade::render(<<<'BLADE'
             <main>
                 <livewire:foundation-probe />
