@@ -69,12 +69,12 @@ chmod -R a+rX public/build
 
 log 'Publishing the installed Livewire version.'
 mkdir -p public/vendor/livewire
+chmod a+rx public/vendor
 if [[ "$(id -u)" == 0 ]]; then
     chown -R "$runtime_user:$runtime_group" public/vendor/livewire
 fi
 artisan livewire:publish --assets
 test -s public/vendor/livewire/manifest.json || fail 'Livewire asset publication failed.'
-chmod a+rx public/vendor
 chmod -R a+rX public/vendor/livewire
 
 log 'Applying pending migrations and role seed data.'
