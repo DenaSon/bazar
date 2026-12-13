@@ -14,7 +14,9 @@ BROADCAST_CONNECTION=null
 
 MySQL and MariaDB schema creation explicitly uses InnoDB, regardless of the server's default storage engine. Keep utf8mb4 and strict SQL mode. Existing MyISAM tables are not converted automatically: back up and inspect data and migration history before any manual repair. A failed initial migration may leave a partially created users table; never use migrate:fresh on a database with valuable data.
 
-Set the database credentials and HTTPS application URL separately. Keep the existing application key. Deploy from the lockfiles, run pending migrations and refresh configuration caches. The web document root must be public/; persist the application storage and protect its permissions.
+Set the database credentials and HTTPS application URL separately. In production, generated Laravel URLs (including Vite assets) use HTTPS even if the upstream connection is HTTP. Keep APP_URL and any ASSET_URL override on the public HTTPS origin; local/testing URLs are not forced. Enable the HTTP-to-HTTPS redirect at the hosting ingress, not an unconditional redirect inside the container.
+
+For TLS termination at a reverse proxy, set TRUSTED_PROXIES to the actual ingress IP addresses or CIDRs provided by the host, comma separated. Only the forwarded scheme and port are trusted; forwarded host and client IP are not accepted by this change. The setting is unset by default. Never trust arbitrary client-provided headers: use a wildcard only when the hosting provider guarantees the backend is accessible exclusively through a trusted ingress that overwrites these headers. Confirm signed email verification URLs through the actual proxy and keep SESSION_SECURE_COOKIE=true in HTTPS deployments. Keep the existing application key. Deploy from the lockfiles, run pending migrations and refresh configuration caches. The web document root must be public/; persist the application storage and protect its permissions.
 
 Run the standard Laravel worker under the process manager:
 
