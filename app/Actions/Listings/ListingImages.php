@@ -81,7 +81,7 @@ class ListingImages
         $mime = (new \finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
         $dimensions = @getimagesizefromstring($bytes);
         if (! is_string($mime) || ! isset(self::MIME_EXTENSIONS[$mime]) || $dimensions === false
-            || ($dimensions['mime'] ?? null) !== $mime
+            || $dimensions['mime'] !== $mime
             || $dimensions[0] < 1 || $dimensions[1] < 1
             || $dimensions[0] > 4096 || $dimensions[1] > 4096
             || $dimensions[0] * $dimensions[1] > 12000000
