@@ -13,6 +13,7 @@
 - Write failing tests first for security, access, money, inventory, order transitions and moderation. Cover failure, boundary and relevant concurrency cases.
 - Never commit secrets, client commercial terms, private proposal links, local databases, vendor dependencies or generated frontend bundles. Commit lockfiles.
 - Run tests, Pint and Larastan and check CI for the exact revision before merging. Do not weaken existing quality gates.
+- The owner authorizes routine eligible PRs to merge automatically after full CI success. Follow docs/development/WORKFLOW.md: exact head, current tested base, strict master ruleset, owner-authored same-repository PR, no draft or no-auto-merge label. CI/tooling changes require explicit review. Never bypass repository rules; phase approval still applies.
 
 ## Mandatory UI and full-stack development standard
 
