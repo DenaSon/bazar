@@ -1,0 +1,38 @@
+name: Bazar Auto Merge
+
+on:
+  workflow_run:
+    workflows: ["Bazar CI"]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: bazar-auto-merge-master
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.head_branch != 'master' &&
+          (github.event.workflow_run.event == 'pull_request' ||
+           github.event.workflow_run.event == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+      actions: write
+    steps:
+      # workflow_run runs in the default branch context. Never execute code from the PR
+      # or download its artifacts in this privileged workflow.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Merge only the verified and eligible revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/auto-merge.sh
