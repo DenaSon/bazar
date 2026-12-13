@@ -2,6 +2,7 @@
 
 use App\Livewire\Account\Dashboard;
 use App\Livewire\Account\Profile;
+use App\Livewire\Admin\Taxonomy;
 use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
@@ -32,6 +33,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 
     Route::livewire('/profile', Profile::class)->name('profile');
     Route::livewire('/dashboard', Dashboard::class)->middleware('verified')->name('dashboard');
+
+    Route::livewire('/admin/taxonomy', Taxonomy::class)->middleware(['verified', 'can:access-admin'])->name('admin.taxonomy');
 
     Route::post('/logout', function (Request $request) {
         Auth::logout();

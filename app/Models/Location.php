@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Translatable\HasTranslations;
+
+class Location extends Model
+{
+    use HasTranslations;
+
+    public const MAX_DEPTH = 2;
+
+    protected $fillable = ['parent_id', 'slug', 'name', 'depth', 'is_active'];
+
+    public array $translatable = ['name'];
+
+    protected function casts(): array
+    {
+        return [
+            'depth' => 'integer',
+            'is_active' => 'boolean',
+        ];
+    }
+
+    /** @return BelongsTo<Location, $this> */
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    /** @return HasMany<Location, $this> */
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
+    public function isAvailable(): bool
+    {
+        // Fail closed on a broken hierarchy, a disabled ancestor or invalid depth.
+        $node = $this;
+        for ($depth = $this->depth; $depth >= 0 && $depth <= self::MAX_DEPTH; $depth--) {
+            if (! $node->is_active || $node->depth !== $depth) {
+                return false;
+            }
+
+            if ($depth === 0) {
+                return $node->parent_id === null;
+            }
+
+            $parent = $node->parent()->first();
+            if ($parent === null) {
+                return false;
+            }
+
+            $node = $parent;
+        }
+
+        return false;
+    }
+}
