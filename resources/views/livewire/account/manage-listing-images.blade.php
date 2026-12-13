@@ -11,9 +11,9 @@
             <p class="text-sm leading-relaxed text-base-content/75">{{ __('listing.images_hint', ['count' => \App\Actions\Listings\ListingImages::maxCount(), 'size' => \App\Actions\Listings\ListingImages::maxKilobytes()]) }}</p>
             <x-form wire:submit="addImages" no-separator>
                 <x-errors :title="__('listing.validation_error')" role="alert" />
-                <x-file :label="__('listing.choose_images')" :aria-label="__('listing.choose_images')" wire:model="uploads" accept="image/jpeg,image/png,image/webp" multiple />
+                <x-file :label="__('listing.choose_images')" :aria-label="__('listing.choose_images')" wire:model="uploads" accept="image/jpeg,image/png,image/webp" multiple wire:loading.attr="disabled" wire:target="uploads,addImages" />
                 <x-slot:actions>
-                    <x-button type="submit" :label="__('listing.add_images')" icon="o-plus" spinner="addImages" class="btn-primary min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                    <x-button type="submit" :label="__('listing.add_images')" icon="o-plus" spinner="uploads,addImages" class="btn-primary min-h-11 rounded-xl" />
                 </x-slot:actions>
             </x-form>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3" data-testid="saved-images">

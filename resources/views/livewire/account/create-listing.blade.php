@@ -99,8 +99,8 @@
                     <div class="space-y-4" wire:key="listing-step-images">
                         <h2 class="text-xl font-bold">{{ __('listing.step_images') }}</h2>
                         <p class="text-sm leading-relaxed text-base-content/75">{{ __('listing.images_hint', ['count' => \App\Actions\Listings\ListingImages::maxCount(), 'size' => \App\Actions\Listings\ListingImages::maxKilobytes()]) }}</p>
-                        <x-file :label="__('listing.choose_images')" :aria-label="__('listing.choose_images')" wire:model="uploads" accept="image/jpeg,image/png,image/webp" multiple />
-                        <x-button :label="__('listing.add_images')" icon="o-plus" wire:click="addImages" spinner="addImages" class="btn-outline min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                        <x-file :label="__('listing.choose_images')" :aria-label="__('listing.choose_images')" wire:model="uploads" accept="image/jpeg,image/png,image/webp" multiple wire:loading.attr="disabled" wire:target="uploads,addImages,next,back" />
+                        <x-button :label="__('listing.add_images')" icon="o-plus" wire:click="addImages" spinner="uploads,addImages,next,back" class="btn-outline min-h-11 rounded-xl" />
                         @error('images') <p class="text-sm text-error" role="alert">{{ $message }}</p> @enderror
                         @include('livewire.account.partials.staged-images', ['editableImages' => true])
                     </div>
@@ -148,11 +148,11 @@
                 <x-slot:actions>
                     <div class="flex w-full flex-wrap justify-between gap-2">
                         @if ($step > 1)
-                            <x-button :label="__('listing.back')" wire:click="back" class="btn-outline min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                            <x-button :label="__('listing.back')" wire:click="back" class="btn-outline min-h-11 rounded-xl" wire:loading.attr="disabled" wire:target="uploads,addImages,next,back" />
                         @else
                             <x-button :label="__('taxonomy.cancel')" :link="route('dashboard')" class="btn-ghost min-h-11 rounded-xl" />
                         @endif
-                        <x-button type="submit" :label="$step === 4 ? __('listing.submit') : __('listing.next')" :spinner="$step === 4 ? 'submit' : 'next'" class="btn-primary min-h-11 rounded-xl" wire:loading.attr="disabled" />
+                        <x-button type="submit" :label="$step === 4 ? __('listing.submit') : __('listing.next')" :spinner="$step === 4 ? 'submit' : ($step === 3 ? 'uploads,addImages,next,back' : 'next')" class="btn-primary min-h-11 rounded-xl" />
                     </div>
                 </x-slot:actions>
             </x-form>

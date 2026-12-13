@@ -44,12 +44,31 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
         canvas.getContext('2d').fillRect(0, 0, width, 20);
         return canvas.toDataURL('image/png').split(',')[1];
     }));
-    await page.locator('main input[type="file"]').setInputFiles(files.map((file, index) => ({
+    const uploads = files.map((file, index) => ({
         name: 'image-' + index + '.png',
         mimeType: 'image/png',
         buffer: Buffer.from(file, 'base64'),
-    })));
-    await page.getByRole('button', { name: 'Add images', exact: true }).click();
+    }));
+    const add = page.getByRole('button', { name: 'Add images', exact: true });
+    const next = page.getByRole('button', { name: 'Continue', exact: true });
+    const back = page.getByRole('button', { name: 'Back', exact: true });
+    // Hold the real upload request to exercise the loading-state guard without sleeps.
+    let releaseUpload;
+    const uploadGate = new Promise(resolve => { releaseUpload = resolve; });
+    await page.route(url => url.pathname.endsWith('/upload-file'), async route => {
+        await uploadGate;
+        await route.continue();
+    }, { times: 1 });
+    try {
+        await page.locator('main input[type="file"]').setInputFiles(uploads);
+        await expect(add).toBeDisabled();
+        await expect(next).toBeDisabled();
+        await expect(back).toBeDisabled();
+    } finally {
+        releaseUpload();
+    }
+    await expect(add).toBeEnabled();
+    await add.click();
     const staged = page.getByTestId('staged-images');
     await expect(staged.locator('img')).toHaveCount(2);
     await staged.getByRole('button', { name: 'Move later', exact: true }).first().click();
