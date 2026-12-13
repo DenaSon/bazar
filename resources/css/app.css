@@ -59,3 +59,11 @@
         display: none !important;
     }
 }
+
+/* Home navigation transitions must respect the OS motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    [data-home-motion] {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+    }
+}

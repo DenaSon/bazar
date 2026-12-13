@@ -37,8 +37,8 @@ test('the public Bazar shell applies the theme without mobile overflow', async (
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'bazar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('بازار');
-    await expect(page.locator('main .card')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('راهی تازه برای خرید و فروش در افغانستان');
+    await expect(page.locator('#intro .card')).toBeVisible();
     const themeColor = await page.locator('html').evaluate(element =>
         getComputedStyle(element).getPropertyValue('--color-primary').trim()
     );

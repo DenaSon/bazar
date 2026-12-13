@@ -1,0 +1,24 @@
+# Public homepage
+
+MVP-02B is split into two independently reviewed stages.
+
+## Stage 1 — structure and behavior
+
+FR-04 and FR-11 partial. Retain the shared Bazar app layout, native Laravel locale files and the existing Livewire locale selector and identity pages. The public editorial page is server-rendered Blade, with Mary Card/Button/Badge/Icon, daisyUI primitives and Tailwind responsive layout. No artificial server-side state is needed before real search/catalog data exists.
+
+Sections: hero and registration/account action, two transaction paths, illustrative category topics and planned location filters, explicitly unavailable listing and shop sections, seller introduction, FAQ and footer. Links point only to real routes or existing section anchors. Do not show fake inventory, counts, testimonials, prices, shop approvals or unsupported payment guarantees. Category examples are explanatory text, not seeded taxonomy or selectable filters. Actual search, location selection, category queries, ads and store data belong to their approved feature phases.
+
+Use the Alpine runtime bundled with Livewire for the mobile section navigation, with a named toggle, expanded state, Escape handling, focus restoration and reduced-motion support. FAQ uses native details/summary with daisyUI collapse styling rather than an unlabeled checkbox. All copy has matching Dari, Pashto and English keys; the existing language selector applies the document direction. Translation copy still needs native-speaker review. Localized metadata provides title and description; do not generate fake hreflang URLs, since the current language preference is session/account-based.
+
+## Stage 2 — visual polish
+
+After stage 1 review, refine visual hierarchy, typography, spacing, contrast, responsive header/footer, cards and subtle interactions within the existing semantic theme. Review actual browser output at mobile, tablet and desktop sizes and in all supported languages. Do not add a separate JS framework, remote font/CDN assets or unapproved brand assets.
+
+## Acceptance
+
+- Public page available without authentication, signed-in visitors reach real account routes.
+- Localized headings, metadata, availability text and all translation keys verified.
+- Functional section navigation, mobile toggle, keyboard Escape, FAQ, language switching and real registration route tested in Chromium.
+- No horizontal overflow at representative phone/tablet/desktop widths.
+- Existing CI security and database checks retained; exact revision must pass before merge.
+- No claim that FR-04 browsing/search or FR-07 shops is complete until their own implementation phases.
