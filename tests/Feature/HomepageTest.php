@@ -59,7 +59,6 @@ test('authenticated homepage links use the real account routes', function () {
         ->assertDontSee('href="'.route('register').'"', false);
 });
 
-
 test('unverified account navigation directs the visitor to email verification instead of the dashboard', function () {
     $user = User::factory()->unverified()->create(['locale' => 'en']);
 
