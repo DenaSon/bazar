@@ -12,6 +12,7 @@ use Spatie\Activitylog\ActivitylogServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\Permission\PermissionServiceProvider;
 use Spatie\Sitemap\SitemapServiceProvider;
+use Spatie\Translatable\TranslatableServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -19,6 +20,7 @@ return [
     ActivitylogServiceProvider::class,
     MediaLibraryServiceProvider::class,
     SitemapServiceProvider::class,
+    TranslatableServiceProvider::class,
     ScoutServiceProvider::class,
     FortifyServiceProvider::class,
     SanctumServiceProvider::class,

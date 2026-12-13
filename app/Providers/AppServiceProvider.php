@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Fortify\Fortify;
 use Livewire\Livewire;
+use Spatie\Translatable\Translatable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('access-admin', fn (User $user): bool => $user->hasRole(AccountRole::Admin->value));
         Gate::define('access-seller', fn (User $user): bool => $user->hasRole(AccountRole::Seller->value));
+
+        app(Translatable::class)
+            ->fallback(fallbackLocale: (string) config('app.fallback_locale'), fallbackAny: false)
+            ->locales(array_keys(config('app.supported_locales')));
 
         Livewire::addPersistentMiddleware([
             RedirectIfAuthenticated::class,
