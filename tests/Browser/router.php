@@ -7,7 +7,7 @@ use Illuminate\Support\HtmlString;
 use Livewire\Livewire;
 use Tests\Fixtures\StackProbe;
 
-if (getenv('APP_ENV') !== 'testing' || getenv('BAZAR_SERVICE_SMOKE') !== '1' || ! in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+if (getenv('APP_ENV') !== 'browser-smoke' || getenv('BAZAR_SERVICE_SMOKE') !== '1' || ! in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
     http_response_code(404);
     exit;
 }
@@ -23,7 +23,20 @@ require __DIR__.'/../../vendor/autoload.php';
 
 $app = require __DIR__.'/../../bootstrap/app.php';
 
-$app->booted(function () {
+$app->booted(function () use ($app) {
+    $database = config('database.connections.sqlite.database');
+    abort_unless($app->environment('browser-smoke')
+        && config('database.default') === 'sqlite'
+        && is_string($database)
+        && basename($database) === 'probe.sqlite'
+        && is_file($database), 403);
+
+    // Keep real HTTP uploads and saved listing images inside the disposable smoke directory.
+    config([
+        'filesystems.disks.local.root' => dirname($database).'/private',
+        'filesystems.disks.listing-images.root' => dirname($database).'/private/listing-images',
+    ]);
+
     Livewire::component('foundation-probe', StackProbe::class);
 
     Route::middleware('web')->get('/__bazar_browser_probe', function () {

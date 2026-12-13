@@ -59,6 +59,7 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
         await uploadGate;
         await route.continue();
     }, { times: 1 });
+    const uploadResponse = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/upload-file') && response.request().method() === 'POST');
     try {
         await page.locator('main input[type="file"]').setInputFiles(uploads);
         await expect(add).toBeDisabled();
@@ -67,6 +68,9 @@ test('verified user submits a real listing from the mobile dock', async ({ page 
     } finally {
         releaseUpload();
     }
+    const response = await uploadResponse;
+    expect(response.status(), 'Livewire temporary upload HTTP status').toBe(200);
+    expect((await response.json()).paths, 'Livewire signed upload references').toHaveLength(2);
     await expect(add).toBeEnabled();
     await add.click();
     const staged = page.getByTestId('staged-images');
