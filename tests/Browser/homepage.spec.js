@@ -164,3 +164,51 @@ test('Mary theme toggle persists across reload, language and account navigation'
     await page.reload();
     await expect(root).toHaveAttribute('data-theme', 'bazar');
 });
+
+test('RTL homepage preloads the actual versioned font without a duplicate request', async ({ page }) => {
+    const fontRequests = [];
+    page.on('request', request => {
+        if (new URL(request.url()).pathname.endsWith('.woff2')) {
+            fontRequests.push(request.url());
+        }
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const preload = page.locator('head link[rel="preload"][as="font"]');
+    await expect(preload).toHaveCount(1);
+    await expect(preload).toHaveAttribute('type', 'font/woff2');
+    await expect(preload).toHaveAttribute('crossorigin', 'anonymous');
+    const fontUrl = await preload.evaluate(link => link.href);
+    expect(new URL(fontUrl).pathname).toMatch(/\/build\/assets\/Vazirmatn-variable-[A-Za-z0-9_-]+\.woff2$/);
+
+    const fontLoaded = () => page.evaluate(async () => {
+        const faces = await document.fonts.load('400 16px Vazirmatn', 'دری پښتو');
+        const family = getComputedStyle(document.getElementById('home-hero-title')).fontFamily;
+        return faces.some(face => face.status === 'loaded') && family.startsWith('Vazirmatn');
+    });
+    expect(await fontLoaded()).toBe(true);
+    expect(fontRequests).toEqual([fontUrl]);
+
+    // Record diagnostic timings without unstable wall-clock pass/fail thresholds.
+    const timings = await page.evaluate(url => {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        const font = performance.getEntriesByName(url, 'resource')[0];
+        return {
+            ttfbMs: Math.round(navigation.responseStart - navigation.requestStart),
+            fontStartMs: Math.round(font?.startTime ?? 0),
+            fontEndMs: Math.round(font?.responseEnd ?? 0),
+            fontTransferBytes: font?.transferSize ?? 0,
+        };
+    }, fontUrl);
+    console.log('Homepage cold-navigation diagnostics:', timings);
+
+    await page.locator('header select').selectOption('ps');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ps');
+    await expect(preload).toHaveAttribute('href', fontUrl);
+    expect(await fontLoaded()).toBe(true);
+
+    await page.locator('header select').selectOption('en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(preload).toHaveCount(0);
+});

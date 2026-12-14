@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Vite;
 
 uses(RefreshDatabase::class);
 
@@ -74,3 +75,20 @@ test('unverified account navigation directs the visitor to email verification in
         ->assertSee('action="'.route('logout').'"', false)
         ->assertDontSee('href="'.route('dashboard').'"', false);
 });
+
+test('only RTL homepage responses preload the versioned local font before the stylesheet', function (string $locale, bool $rtl) {
+    $response = $this->withSession(['locale' => $locale])->get(route('home'))->assertOk();
+
+    if ($rtl) {
+        $response->assertSeeInOrder([
+            '<link rel="preload" href="'.Vite::asset('resources/fonts/Vazirmatn-variable.woff2').'" as="font" type="font/woff2" crossorigin="anonymous">',
+            '<link rel="stylesheet"',
+        ], false);
+    } else {
+        $response->assertDontSee('as="font"', false);
+    }
+})->with([
+    ['fa_AF', true],
+    ['ps', true],
+    ['en', false],
+]);
