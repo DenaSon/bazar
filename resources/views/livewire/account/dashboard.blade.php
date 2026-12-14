@@ -20,6 +20,13 @@
         </x-card>
     @endcan
 
+    @can('viewOwn', \App\Models\Listing::class)
+        <x-button :label="__('listing.my_listings')" icon="o-rectangle-stack" :link="route('listings.mine')" class="btn-outline min-h-11 rounded-xl" />
+    @endcan
+    @can('viewAny', \App\Models\Listing::class)
+        <x-button :label="__('listing.admin_listings')" icon="o-clipboard-document-check" :link="route('admin.listings')" class="btn-outline min-h-11 rounded-xl" />
+    @endcan
+
     @if ($imageListings->isNotEmpty())
         <x-card id="dashboard-listing-images" class="account-surface border border-base-300 !rounded-[1.5rem] !p-5">
             <h2 class="mb-3 text-lg font-bold">{{ __('listing.recent_pending') }}</h2>

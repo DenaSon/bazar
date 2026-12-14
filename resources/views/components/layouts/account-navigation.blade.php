@@ -22,6 +22,12 @@
             @can('create', \App\Models\Listing::class)
                 <a href="{{ route('listings.create') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('listing.create') }}</a>
             @endcan
+            @can('viewOwn', \App\Models\Listing::class)
+                <a href="{{ route('listings.mine') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('listing.my_listings') }}</a>
+            @endcan
+            @can('viewAny', \App\Models\Listing::class)
+                <a href="{{ route('admin.listings') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('listing.admin_listings') }}</a>
+            @endcan
             @can('manage-taxonomy')
                 <a href="{{ route('admin.taxonomy') }}" wire:navigate class="btn btn-ghost min-h-11 justify-start rounded-xl">{{ __('taxonomy.admin') }}</a>
             @endcan
