@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 
 @plugin 'daisyui' {
     themes: false;
@@ -78,10 +78,13 @@
     --noise: 0;
 }
 
+/* Build from stable application sources, not compiled Blade views, test output or docs. */
+@source '../views';
+@source '../js';
+@source '../../app';
+@source '../../lang';
 @source '../../vendor/robsontenorio/mary/src/View/Components/**/*.php';
-
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 
 @theme {
     --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',

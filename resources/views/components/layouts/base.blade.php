@@ -24,6 +24,10 @@
         <meta name="description" content="{{ $description }}">
     @endif
     <link rel="icon" type="image/svg+xml" href="{{ asset('bazar-mark.svg') }}">
+    {{-- Resolve the same versioned font URL used by Vite's stylesheet, only for RTL locales. --}}
+    @if (config('app.supported_locales.'.app()->getLocale().'.direction') === 'rtl')
+        <link rel="preload" href="{{ Vite::asset('resources/fonts/Vazirmatn-variable.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
