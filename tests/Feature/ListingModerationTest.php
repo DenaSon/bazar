@@ -13,8 +13,8 @@ use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use Spatie\Activitylog\Models\Activity;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
@@ -81,7 +81,7 @@ test('rejection records the optional reason once and only its owner sees it in t
         ->and($listing->reviewed_by)->toBe($admin->id)
         ->and($listing->published_at)->toBeNull();
     $component->call('reject')->assertHasErrors('review');
-    expect(\Spatie\Activitylog\Models\Activity::query()->where('log_name', 'listings')->where('event', 'rejected')->count())->toBe(1);
+    expect(Activity::query()->where('log_name', 'listings')->where('event', 'rejected')->count())->toBe(1);
     $this->actingAs($owner)->get(route('listings.mine'))->assertOk()->assertSee('Please correct the details')
         ->assertDontSee('<script>alert(1)</script>', false)->assertDontSee('Other account private title');
     $this->actingAs($other)->get(route('listings.mine'))->assertOk()->assertDontSee('Please correct the details')->assertDontSee($listing->title);
